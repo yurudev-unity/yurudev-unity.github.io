@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SheerWeave User Guide</title>
+<style>
+:root {
+  --paper: #ffffff; --panel: #f3f5f8; --ink: #1b2331; --soft: #5a6578; --line: #d6dce5;
+  --accent: #8a2f4d; --tint: #f7eef1; --code: #f3f5f8;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141923; --panel: #1c2330; --ink: #e2e7ef; --soft: #9aa6b8; --line: #323c4c;
+    --accent: #e08ba6; --tint: #2c2029; --code: #1c2330;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+.page { display: grid; grid-template-columns: 250px minmax(0, 800px); gap: 56px; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+nav { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 40px 0; font-size: 14px; line-height: 1.4; }
+nav strong { display: block; margin-bottom: 12px; font-size: 15px; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { margin: 6px 0; }
+nav ul ul { margin: 4px 0 12px; padding-left: 14px; border-left: 1px solid var(--line); }
+nav ul ul a { color: var(--soft); }
+nav > ul > li > a { font-weight: 600; color: var(--ink); }
+main { padding: 40px 0 96px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+h1 { margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; }
+.subtitle { margin: 6px 0 24px; color: var(--soft); }
+h2 { margin: 72px 0 16px; padding-top: 20px; border-top: 2px solid var(--ink); font-size: 25px; line-height: 1.25; }
+h3 { margin: 40px 0 10px; font-size: 19px; line-height: 1.35; }
+h4 { margin: 26px 0 8px; font-size: 16px; }
+p { margin: 0 0 14px; }
+ol, ul { margin: 0 0 16px; padding-left: 24px; }
+li { margin: 6px 0; }
+code { font: 0.875em/1.5 var(--mono); background: var(--code); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0 0 18px; padding: 14px 16px; background: var(--code); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; font: 13px/1.55 var(--mono); tab-size: 4; }
+pre code { padding: 0; background: none; font: inherit; overflow-wrap: normal; }
+.scroll { margin: 0 0 18px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+th, td { padding: 8px 14px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--soft); border-bottom-color: var(--soft); white-space: nowrap; }
+td:last-child, th:last-child { padding-right: 0; }
+td code { white-space: nowrap; }
+td.num { font-variant-numeric: tabular-nums; }
+tr.group td { padding-top: 18px; font-weight: 600; }
+.swatch { display: inline-block; width: 26px; height: 14px; vertical-align: -2px; border: 1px solid var(--line); border-radius: 2px; }
+.note { margin: 0 0 18px; padding: 12px 16px; background: var(--panel); border-radius: 4px; font-size: 15px; }
+.note > :last-child { margin-bottom: 0; }
+figure { margin: 24px 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--soft); }
+figure svg { display: block; width: 100%; min-width: 720px; height: auto; }
+svg text { fill: var(--ink); font: 15px var(--sans); }
+svg .h { font-weight: 600; font-size: 15px; }
+svg .s { fill: var(--soft); font-size: 14px; }
+svg .m { font: 13px var(--mono); }
+svg .n { fill: var(--accent); font-weight: 700; font-size: 15px; }
+svg .box { fill: var(--panel); stroke: var(--line); }
+svg .key { fill: var(--tint); stroke: var(--accent); }
+svg .group { fill: none; stroke: var(--line); stroke-dasharray: 4 4; }
+svg .wire { fill: none; stroke: var(--soft); stroke-width: 1.5; }
+svg .head { fill: var(--soft); }
+@media (max-width: 920px) {
+  .page { display: block; padding: 0 20px; }
+  nav { position: static; max-height: none; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  main { padding-top: 28px; }
+}
+@media print {
+  .page { display: block; }
+  nav { display: none; }
+  h2, h3, h4 { break-after: avoid; }
+  figure, tr { break-inside: avoid; }
+  pre { white-space: pre-wrap; }
+  figure svg { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav aria-label="Contents">
+<strong>SheerWeave User Guide</strong>
+<ul>
+  <li><a href="#quickstart">1. 5-Minute Humanoid QuickStart</a>
+    <ul>
+      <li><a href="#steps">The five steps</a></li>
+      <li><a href="#options">Wizard options</a></li>
+      <li><a href="#checklist">Supported Humanoid Checklist</a></li>
+      <li><a href="#dataflow">What happens each frame</a></li>
+    </ul></li>
+  <li><a href="#presets">2. 15 Built-in Presets Catalog</a></li>
+  <li><a href="#recipes">3. Practical Recipes</a>
+    <ul>
+      <li><a href="#recipe-lace">Your own lace or garter mesh</a></li>
+      <li><a href="#recipe-scale">Centimeter models and the 0.01 scale</a></li>
+      <li><a href="#recipe-shader">Contact in your own URP shader</a></li>
+    </ul></li>
+  <li><a href="#api">4. C# Runtime API</a>
+    <ul>
+      <li><a href="#api-material">Denier, wetness and presets</a></li>
+      <li><a href="#api-tear">Tearing</a></li>
+      <li><a href="#api-pull">Pinching and pulling</a></li>
+      <li><a href="#api-contact">Contact</a></li>
+      <li><a href="#api-editor">Setup from an editor script</a></li>
+    </ul></li>
+  <li><a href="#faq">5. Troubleshooting FAQ</a>
+    <ul>
+      <li><a href="#faq-editmode">Nothing deforms in Edit Mode</a></li>
+      <li><a href="#faq-bleed">Stocking on the torso or clothes</a></li>
+      <li><a href="#faq-mirror">Tears show on both legs</a></li>
+      <li><a href="#faq-compat">Compatibility Mode</a></li>
+      <li><a href="#faq-gc">40 B of garbage per frame</a></li>
+      <li><a href="#faq-decal">Decals, Deferred and pass order</a></li>
+      <li><a href="#faq-garter">Garter pressure and bulge</a></li>
+      <li><a href="#faq-gpu">No GPU times on Metal</a></li>
+      <li><a href="#diagnostics">Diagnostics</a></li>
+    </ul></li>
+  <li><a href="#support">6. Support</a></li>
+</ul>
+</nav>
+
+<main>
+<h1>SheerWeave User Guide</h1>
+<p class="subtitle">Tights, Stockings &amp; Sheer Fabric URP. Version 1.0.0, by YuruDev</p>
+
+<p>SheerWeave draws tights, stockings and other sheer fabric on skinned characters, and lets garters, hands and seats press into the skin. Scripts can also tear the cloth and pull it off the leg.</p>
+
+<div class="scroll"><table>
+<tr><th>Requirement</th><th>Version</th></tr>
+<tr><td>Unity</td><td>6000.3 or newer</td></tr>
+<tr><td>URP</td><td>17.3 or newer, with RenderGraph, which is the default</td></tr>
+<tr><td>GPU</td><td>Compute shaders. Without them, contact runs on the CPU, which is slower, and tears are off.</td></tr>
+</table></div>
+
+<p>SheerWeave works from either of two places, and its tools find it in both:</p>
+<div class="scroll"><table>
+<tr><th>Installed from</th><th>Folder</th><th>This guide</th></tr>
+<tr><td>Asset Store (.unitypackage)</td><td><code>Assets/SheerWeave</code></td><td><code>Documentation/SheerWeave_UserGuide.html</code></td></tr>
+<tr><td>Unity Package Manager</td><td><code>Packages/com.sheerskin.suite</code></td><td><code>Documentation~/SheerWeave_UserGuide.html</code></td></tr>
+</table></div>
+<p>Paths in this guide, such as <code>Presets/Materials</code>, are inside that folder. The scripts use the namespace <code>SheerSkin</code>, and the shaders are under <b>SheerSkin</b> in the shader menu of a material.</p>
+
+<!-- ================================================================ 1 -->
+<h2 id="quickstart">1. 5-Minute Humanoid QuickStart</h2>
+
+<p>The <b>Welcome &amp; QuickStart</b> window opens once after the import, and has buttons for the wizard, the demo scenes and this guide. To see it again, choose <b>Tools &gt; SheerWeave &gt; Welcome &amp; QuickStart</b>.</p>
+
+<h3 id="steps">The five steps</h3>
+<ol>
+  <li><b>Put the character in a scene.</b> Drag the model from the Project window into the Hierarchy.</li>
+  <li><b>Add the renderer feature.</b> Open <b>Tools &gt; SheerWeave &gt; Setup Wizard</b>. If it says that URP renderers need the SheerWeave feature, press <b>Add Feature to URP Renderers</b>. You do this once per project.</li>
+  <li><b>Select the character.</b> The wizard picks the mesh that has legs, and lists the leg bones it found. If it picked another mesh, drag the right one into <b>Body</b>.</li>
+  <li><b>Choose the stocking.</b> Pick a <b>Preset</b>, and set <b>Thigh hem</b> to where the stocking should end: 0 is the knee, 1 the hip.</li>
+  <li><b>Press Set Up Character, then Play.</b></li>
+</ol>
+
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 960 350" role="img" aria-labelledby="flow-title">
+  <title id="flow-title">The five steps of the Setup Wizard, and what its last button makes</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+  <g>
+    <rect class="box" x="1" y="1" width="164" height="106" rx="4"/>
+    <text class="n" x="15" y="27">1</text><text class="h" x="33" y="27">Character</text>
+    <text x="15" y="56">Drag the model</text><text x="15" y="76">into a scene</text>
+    <rect class="box" x="199" y="1" width="164" height="106" rx="4"/>
+    <text class="n" x="213" y="27">2</text><text class="h" x="231" y="27">URP feature</text>
+    <text x="213" y="56">Add it to the</text><text x="213" y="76">URP renderers</text><text class="s" x="213" y="97">once per project</text>
+    <rect class="box" x="397" y="1" width="164" height="106" rx="4"/>
+    <text class="n" x="411" y="27">3</text><text class="h" x="429" y="27">Body</text>
+    <text x="411" y="56">The wizard finds</text><text x="411" y="76">the leg bones</text>
+    <rect class="box" x="595" y="1" width="164" height="106" rx="4"/>
+    <text class="n" x="609" y="27">4</text><text class="h" x="627" y="27">Stocking</text>
+    <text x="609" y="56">Preset and</text><text x="609" y="76">thigh hem</text>
+    <rect class="key" x="793" y="1" width="166" height="106" rx="4"/>
+    <text class="n" x="807" y="27">5</text><text class="h" x="825" y="27">Set Up Character</text>
+    <text x="807" y="56">One click,</text><text x="807" y="76">one Undo</text>
+  </g>
+  <path class="wire" d="M165 54 H196" marker-end="url(#arrow)"/>
+  <path class="wire" d="M363 54 H394" marker-end="url(#arrow)"/>
+  <path class="wire" d="M561 54 H592" marker-end="url(#arrow)"/>
+  <path class="wire" d="M759 54 H790" marker-end="url(#arrow)"/>
+  <path class="wire" d="M876 107 V158" marker-end="url(#arrow)"/>
+  <path class="wire" d="M876 132 H200 V158" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="box" x="1" y="162" width="398" height="186" rx="4"/>
+    <text class="h" x="17" y="189">New files in Assets/SheerSkin</text>
+    <text x="17" y="219">Materials</text><text class="s" x="135" y="219">the preset, with your skin textures</text>
+    <text x="17" y="245">Masks</text><text class="s" x="135" y="245">where the legs are in the texture</text>
+    <text x="17" y="271">Topology</text><text class="s" x="135" y="271">which vertices are neighbors</text>
+    <text x="17" y="297">Profiles</text><text class="s" x="135" y="297">how soft the skin is</text>
+    <text x="17" y="323">Meshes</text><text class="s" x="135" y="323">for the pull shell, if it needs one</text>
+    <rect class="box" x="431" y="162" width="528" height="186" rx="4"/>
+    <text class="h" x="447" y="189">New on the character</text>
+    <text x="447" y="219">Stocking Material Controller</text><text class="s" x="665" y="219">drives the stocking from scripts</text>
+    <text x="447" y="245">Skindentation Deformer</text><text class="s" x="665" y="245">lets things press into the skin</text>
+    <text x="447" y="271">Garter Left, Garter Right</text><text class="s" x="665" y="271">a contact fitted to each thigh</text>
+    <text x="447" y="297">Interactive Run Controller</text><text class="s" x="665" y="297">tears the cloth</text>
+    <text x="447" y="323">Stocking Shell</text><text class="s" x="665" y="323">lifts the cloth, off by default</text>
+  </g>
+</svg>
+</div>
+<figcaption>The wizard, from left to right, and what its last button makes.</figcaption>
+</figure>
+
+<p>Your meshes and original materials stay as they were. One Undo reverses the changes to the scene; the new files stay. To change an option later, press <b>Set Up Character</b> again: it updates what is there.</p>
+
+<figure>
+<img src="images/10_real_humanoid_character.png" width="1280" height="960" alt="A headless mannequin in a blue bodysuit and black thigh-high stockings, sitting on a stool and walking">
+<figcaption>Demo scene 04. Its character was set up by the same code as the wizard. Open it with <b>Open 04_RealCharacter_Setup</b> in the Welcome window.</figcaption>
+</figure>
+
+<h3 id="options">Wizard options</h3>
+<div class="scroll"><table>
+<tr><th>Option</th><th>Default</th><th>What it adds</th></tr>
+<tr><td>Auto-bake leg coverage mask</td><td>On</td><td>A mask that keeps the stocking on the legs, even if the whole body shares one texture</td></tr>
+<tr><td>Interactive runs</td><td>On</td><td>An Interactive Run Controller, so that your scripts can <a href="#api-tear">tear</a> the cloth</td></tr>
+<tr><td>Soft-tissue contact</td><td>On</td><td>A Skindentation Deformer, so that things can press into the skin. The next three options need it.</td></tr>
+<tr><td>Add dual thigh garters (L+R)</td><td>On</td><td>An invisible contact on each thigh, fitted to its size. Put <a href="#recipe-lace">your own garter mesh</a> on it.</td></tr>
+<tr><td>Pinch-pull shell</td><td>Off</td><td>A hidden second layer, so that your scripts can <a href="#api-pull">pull</a> the cloth off the skin</td></tr>
+<tr><td>Softness from</td><td>Uniform</td><td><b>Vertex Color Red</b> keeps bony areas firm. Paint 0 for bone and 1 for soft skin.</td></tr>
+</table></div>
+
+<h3 id="checklist">Supported Humanoid Checklist</h3>
+<div class="scroll"><table>
+<tr><th>Character</th><th>How the legs are found</th><th>Check</th></tr>
+<tr><td>Unity Humanoid</td><td>From the avatar, whatever the bones are called</td><td><b>Rig &gt; Animation Type</b> is Humanoid, and the Animator is on the mesh or above it</td></tr>
+<tr><td>Mixamo</td><td>By name: <code>mixamorig:LeftUpLeg</code>, <code>LeftLeg</code>, <code>LeftFoot</code></td><td>Nothing. A Generic rig works as well.</td></tr>
+<tr><td>VRoid, VRM</td><td>By name: <code>J_Bip_L_UpperLeg</code>, <code>J_Bip_L_LowerLeg</code>, <code>J_Bip_L_Foot</code></td><td>Select the body, not the face or the hair. Only materials on the legs change.</td></tr>
+<tr><td>Blender Rigify</td><td>By name: <code>DEF-thigh.L</code>, <code>DEF-shin.L</code>, <code>DEF-foot.L</code></td><td>Export deform bones only: <b>Armature &gt; Only Deform Bones</b> in the FBX export</td></tr>
+<tr><td>Generic skinned mesh</td><td>Not at all</td><td>The stocking covers the whole mesh, and there are no garters. To cover less, paint a <b>Coverage Mask</b>: white is cloth, black is skin.</td></tr>
+</table></div>
+<p>The right leg needs the same names for its side. The legs need UVs between 0 and 1.</p>
+
+<h3 id="dataflow">What happens each frame</h3>
+<p>The renderer feature adds up to four compute passes to URP's RenderGraph. They run before URP draws anything, so shadows, depth and color all see the same deformed skin. A pass with nothing to do is left out.</p>
+
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 960 430" role="img" aria-labelledby="data-title">
+  <title id="data-title">Data flow from the components, through the RenderGraph compute passes, to the URP passes that draw the character</title>
+  <text class="s" x="1" y="16">Components</text>
+  <text class="s" x="267" y="16">RenderGraph compute passes, BeforeRendering</text>
+  <text class="s" x="621" y="16">Results</text>
+  <text class="s" x="793" y="16">URP passes</text>
+  <rect class="group" x="251" y="28" width="330" height="400" rx="4"/>
+  <g>
+    <rect class="box" x="1" y="46" width="196" height="64" rx="4"/>
+    <text class="h" x="14" y="73">Run Controller</text><text class="s" x="14" y="95">tears, in UV space</text>
+    <rect class="box" x="1" y="146" width="196" height="64" rx="4"/>
+    <text class="h" x="14" y="173">Contactors</text><text class="s" x="14" y="195">up to 64 per character</text>
+    <rect class="box" x="1" y="246" width="196" height="64" rx="4"/>
+    <text class="h" x="14" y="273">Skinned Mesh Renderer</text><text class="s" x="14" y="295">posed vertices</text>
+    <rect class="box" x="1" y="346" width="196" height="64" rx="4"/>
+    <text class="h" x="14" y="373">Pull Deformer</text><text class="s" x="14" y="395">where the cloth is held</text>
+  </g>
+  <g>
+    <rect class="key" x="267" y="46" width="298" height="64" rx="4"/>
+    <text class="m" x="280" y="73">SheerSkin.PropagateRuns</text><text class="s" x="280" y="95">only while a tear grows</text>
+    <rect class="key" x="267" y="146" width="298" height="64" rx="4"/>
+    <text class="m" x="280" y="173">SheerSkin.EvaluateContactAndStrain</text><text class="s" x="280" y="195">dents, bulges, stretch</text>
+    <rect class="key" x="267" y="246" width="298" height="64" rx="4"/>
+    <text class="m" x="280" y="273">SheerSkin.SmoothAndRecalcNormal</text><text class="s" x="280" y="295">smooth shape, new normals</text>
+    <rect class="key" x="267" y="346" width="298" height="64" rx="4"/>
+    <text class="m" x="280" y="373">SheerSkin.EvaluateStockingPull</text><text class="s" x="280" y="395">only while the cloth is pulled</text>
+  </g>
+  <g>
+    <rect class="box" x="621" y="46" width="130" height="64" rx="4"/>
+    <text class="h" x="634" y="73">Run mask</text><text class="s" x="634" y="95">texture</text>
+    <rect class="box" x="621" y="246" width="130" height="64" rx="4"/>
+    <text class="h" x="634" y="273">Skin buffer</text><text class="s" x="634" y="295">32 B per vertex</text>
+    <rect class="box" x="621" y="346" width="130" height="64" rx="4"/>
+    <text class="h" x="634" y="373">Shell buffer</text><text class="s" x="634" y="395">32 B per vertex</text>
+  </g>
+  <rect class="box" x="793" y="46" width="166" height="364" rx="4"/>
+  <text class="h" x="808" y="84">Stocking shader</text>
+  <text x="808" y="130">Shadow maps</text>
+  <text x="808" y="162">Depth and normals</text>
+  <text x="808" y="194">Motion vectors</text>
+  <text x="808" y="226">Forward color</text>
+  <path class="wire" d="M197 78 H264" marker-end="url(#arrow)"/>
+  <path class="wire" d="M197 178 H264" marker-end="url(#arrow)"/>
+  <path class="wire" d="M197 278 H264" marker-end="url(#arrow)"/>
+  <path class="wire" d="M232 278 V198 H264" marker-end="url(#arrow)"/>
+  <path class="wire" d="M197 378 H264" marker-end="url(#arrow)"/>
+  <path class="wire" d="M416 210 V243" marker-end="url(#arrow)"/>
+  <path class="wire" d="M565 78 H618" marker-end="url(#arrow)"/>
+  <path class="wire" d="M686 110 V178 H568" marker-end="url(#arrow)"/>
+  <path class="wire" d="M565 278 H618" marker-end="url(#arrow)"/>
+  <path class="wire" d="M565 378 H618" marker-end="url(#arrow)"/>
+  <path class="wire" d="M751 78 H790" marker-end="url(#arrow)"/>
+  <path class="wire" d="M751 278 H790" marker-end="url(#arrow)"/>
+  <path class="wire" d="M751 378 H790" marker-end="url(#arrow)"/>
+</svg>
+</div>
+<figcaption>Passes run from top to bottom. The run mask also feeds the contact pass, because a garter presses less on torn cloth.</figcaption>
+</figure>
+
+<!-- ================================================================ 2 -->
+<h2 id="presets">2. 15 Built-in Presets Catalog</h2>
+
+<figure>
+<img src="images/09_preset_gallery.png" width="1280" height="960" alt="Eight legs side by side, each wearing a different stocking preset">
+<figcaption>From left: 01 Sheer Black, 06 Ivory Silk, 07 Burgundy Velvet, 08 Wet Gloss, 09 Classic Fishnet, 11 Rib Knit, 12 Floral Lace, 14 Toon White.</figcaption>
+</figure>
+
+<div class="scroll"><table id="preset-table">
+<tr><th>Preset</th><th>Look</th><th>Denier</th><th>Weave</th><th>Color</th></tr>
+<tr class="group"><td colspan="5">Sheer nylon, PBR shader</td></tr>
+<tr><td><code>01_Sheer_15D_Black</code></td><td>Very sheer black</td><td class="num">15</td><td>Plain</td><td><span class="swatch" style="background:#1f1b1c"></span></td></tr>
+<tr><td><code>02_Classic_40D_Black</code></td><td>Everyday black, the default of the wizard</td><td class="num">40</td><td>Plain</td><td><span class="swatch" style="background:#131112"></span></td></tr>
+<tr><td><code>03_Opaque_80D_Black</code></td><td>Matte, almost opaque black</td><td class="num">80</td><td>Plain</td><td><span class="swatch" style="background:#0a080b"></span></td></tr>
+<tr><td><code>04_Sheer_20D_Coffee</code></td><td>Sheer warm brown</td><td class="num">20</td><td>Plain</td><td><span class="swatch" style="background:#402115"></span></td></tr>
+<tr><td><code>05_Natural_15D_Nude</code></td><td>Skin-toned, barely there</td><td class="num">15</td><td>Plain</td><td><span class="swatch" style="background:#b38263"></span></td></tr>
+<tr><td><code>06_Silk_30D_IvoryWhite</code></td><td>Glossy ivory silk</td><td class="num">30</td><td>Plain</td><td><span class="swatch" style="background:#f5e8cc"></span></td></tr>
+<tr><td><code>07_Velvet_40D_Burgundy</code></td><td>Soft wine red</td><td class="num">40</td><td>Plain</td><td><span class="swatch" style="background:#520b1b"></span></td></tr>
+<tr><td><code>08_WetGloss_20D_Black</code></td><td>Wet, high-gloss black</td><td class="num">20</td><td>Plain</td><td><span class="swatch" style="background:#0e0d11"></span></td></tr>
+<tr class="group"><td colspan="5">Pattern and specialty, PBR shader</td></tr>
+<tr><td><code>09_Fishnet_Classic</code></td><td>Wide black fishnet</td><td class="num">45</td><td>Fishnet</td><td><span class="swatch" style="background:#0f0d0f"></span></td></tr>
+<tr><td><code>10_Fishnet_Micro</code></td><td>Fine black fishnet</td><td class="num">35</td><td>Fishnet</td><td><span class="swatch" style="background:#151315"></span></td></tr>
+<tr><td><code>11_VerticalRib_Knit</code></td><td>Ribbed knit</td><td class="num">50</td><td>Rib</td><td><span class="swatch" style="background:#1a1412"></span></td></tr>
+<tr><td><code>12_FloralLace_Sheer</code></td><td>Floral lace on net</td><td class="num">30</td><td>Lace</td><td><span class="swatch" style="background:#181317"></span></td></tr>
+<tr class="group"><td colspan="5">Toon shader</td></tr>
+<tr><td><code>13_Toon_20D_Black</code></td><td>Sheer black</td><td class="num">20</td><td>Plain</td><td><span class="swatch" style="background:#18141a"></span></td></tr>
+<tr><td><code>14_Toon_60D_WhiteThighHigh</code></td><td>White knit</td><td class="num">60</td><td>Rib</td><td><span class="swatch" style="background:#f5f0e8"></span></td></tr>
+<tr><td><code>15_Toon_40D_Espresso</code></td><td>Dark brown</td><td class="num">40</td><td>Plain</td><td><span class="swatch" style="background:#3d2016"></span></td></tr>
+</table></div>
+
+<p>The color is the yarn's. Sheer cloth mixes it with the skin below, so it looks lighter on the leg.</p>
+
+<h4>Three ways to use one</h4>
+<ul>
+  <li><b>In the wizard.</b> Best for a character, because it keeps your skin textures and fits the knit to the legs.</li>
+  <li><b>By hand.</b> Drag a material from <code>Presets/Materials</code> of SheerWeave onto a leg. Then assign your own <b>Skin Albedo</b> and <b>Skin Normal Map</b>, and change <b>Weave Tiling</b> until the knit looks right. It is made for one leg that fills the UV square.</li>
+  <li><b>From a script.</b> See <a href="#api-material">Denier, wetness and presets</a>.</li>
+</ul>
+<p>Copy a preset before you change it: <b>Tools &gt; SheerWeave &gt; Rebuild 15 Presets</b> restores the originals.</p>
+
+<!-- ================================================================ 3 -->
+<h2 id="recipes">3. Practical Recipes</h2>
+
+<h3 id="recipe-lace">Recipe 1. Your own lace or garter mesh</h3>
+<p>The wizard makes garters that press into the skin, but that you cannot see. Your mesh goes under them.</p>
+
+<figure>
+<img src="images/02_thigh_band_indentation.png" width="1280" height="960" alt="Close-up of a black lace garter pressing into a thigh">
+<figcaption>The lace of the demo scenes on a Band Ring contact.</figcaption>
+</figure>
+
+<ol>
+  <li>Run the wizard with <b>Add dual thigh garters (L+R)</b> on. Each thigh bone now has a child called <code>Garter Left</code> or <code>Garter Right</code>, with a Soft Tissue Contactor on it.</li>
+  <li>Drag your mesh onto <code>Garter Left</code>, and set its position to 0, 0, 0.
+<pre><code>LeftUpLeg              the thigh bone
+  Garter Left          Soft Tissue Contactor, shape Band Ring
+    MyLace             your mesh</code></pre>
+  The garter's Y axis points up the thigh and its Z axis forward. One unit is one meter, however the bones are scaled. Keep the rotation that your model was imported with, unless its opening does not face up the thigh.</li>
+  <li>Scale the mesh until its inside touches the pressed skin. The skin sinks by about <b>Band Thickness</b> &times; <b>Strength</b> &times; the <b>Stiffness</b> of the profile. With the wizard's values this is 5% of <b>Radius</b>, so the inside of the mesh should be at about 95% of it.</li>
+  <li>Set <b>Half Length</b> on the contactor to half the height of the elastic, so that the groove ends where the elastic does. Select the garter to see both as a red outline.</li>
+  <li>Do the same on <code>Garter Right</code>.</li>
+</ol>
+
+<div class="note">
+<p><b>Running the wizard again</b> finds the garters by name, so do not rename them. It keeps your mesh, but resets <b>Radius</b>, <b>Half Length</b>, <b>Band Thickness</b> and <b>Strength</b>.</p>
+</div>
+<ul>
+  <li>Thighs are not round. A perfect ring floats in some places, so model the lace around the thigh of your character.</li>
+  <li>If your garter is already skinned to the character, leave it where it is. The contact presses without a mesh under it.</li>
+  <li>The lace needs no collider. Contact does not use physics.</li>
+  <li>For a strap that is not a ring, add another Soft Tissue Contactor and choose <b>Capsule</b>, <b>OBB</b> (a box) or <b>Spline</b>.</li>
+</ul>
+
+<h3 id="recipe-scale">Recipe 2. Centimeter models and the 0.01 scale</h3>
+<p>Unity works in meters, but many character files are in centimeters, and some put a scale of 0.01 or 100 on the armature. The wizard measures the character after all scaling, so every variant works, as long as the character has its real size in the scene.</p>
+
+<div class="scroll"><table>
+<tr><th>Source</th><th>What to expect</th><th>What to do</th></tr>
+<tr><td>Mixamo FBX</td><td>Centimeters</td><td>Leave <b>Convert Units</b> on in the Model tab</td></tr>
+<tr><td>VRoid, VRM</td><td>Meters</td><td>Nothing</td></tr>
+<tr><td>Blender FBX</td><td>Often a scale of 100 on the armature</td><td>It works as it is. For a scale of 1, set <b>Apply Scalings</b> to <b>FBX All</b> in the export.</td></tr>
+</table></div>
+
+<h4>Check the size</h4>
+<p>After <b>Set Up Character</b>, the wizard reports the width of the garters. An adult thigh is 14 to 20 cm across.</p>
+<pre><code>Garters: 16.4 cm and 16.4 cm across</code></pre>
+<p>If it says 0.2 cm or 1640 cm, the model is 100 times too small or too large. Correct <b>Scale Factor</b> or <b>Convert Units</b> in the Model tab of its import settings, press <b>Apply</b>, then press <b>Set Up Character</b> again.</p>
+
+<h4>Contacts that you add yourself</h4>
+<p>The sizes of a Soft Tissue Contactor are multiplied by the scale of its object. On a bone with a scale of 0.01, a <b>Radius</b> of 0.03 is only 0.3 mm. Select the contactor: its red outline shows the true size.</p>
+<p>The fix is a child object that cancels the scale. In the Inspector, give it a scale of 100 under a 0.01 bone, or 0.01 under a 100 bone. In code:</p>
+<pre class="cs"><code>using UnityEngine;
+
+public static class BoneAnchor
+{
+    // A child of the bone in which one unit is one meter.
+    public static Transform Add(Transform bone)
+    {
+        Transform anchor = new GameObject("Contact").transform;
+        anchor.SetParent(bone, false);
+        Vector3 scale = bone.lossyScale;
+        anchor.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
+        return anchor;
+    }
+}</code></pre>
+
+<h4>Scale problems and fixes</h4>
+<div class="scroll"><table>
+<tr><th>You see</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Cloth too sheer or too dense all over, in every pose</td><td>The character was scaled after the setup, which reads as stretch</td><td>Press <b>Rebake Topology</b> on the Skindentation Deformer</td></tr>
+<tr><td>A contact of yours does nothing, or dents the whole leg</td><td>The scale of its bone</td><td>The child object above</td></tr>
+<tr><td>Bulges too wide on a small character</td><td>The values of a Soft Tissue Profile are in meters</td><td>Make <b>Bulge Radius</b> and <b>Max Displacement</b> smaller by the same factor as the character</td></tr>
+</table></div>
+
+<h3 id="recipe-shader">Recipe 3. Contact in your own URP shader</h3>
+<p>You can have the dents without the stocking. Do not use the wizard for this, because it replaces materials. Instead:</p>
+<ol>
+  <li>Press <b>Add Feature to URP Renderers</b> in the Welcome window, if it is there.</li>
+  <li>Add a <b>Skindentation Deformer</b> to the Skinned Mesh Renderer, and press <b>Set Up Deformer</b>.</li>
+  <li>Add a <b>Soft Tissue Contactor</b> to whatever should press.</li>
+  <li>Choose A or B below.</li>
+</ol>
+
+<h4>A. Without changing the shader</h4>
+<p>Create an asset with <b>Assets &gt; Create &gt; SheerSkin &gt; Settings</b>, turn on <b>Write To Mesh</b>, and assign it to <b>Settings</b> on the deformer. It then draws the character with a second, deformed mesh, which works with any URP shader, also from Shader Graph.</p>
+<ul>
+  <li>Motion vectors do not include the animation, so TAA and motion blur can smear.</li>
+  <li>The deformer reads the list of materials when it starts. If you assign others later, disable and enable it.</li>
+  <li>If the mesh has an unsuitable vertex format, the deformer uses the CPU instead, and says so in its inspector.</li>
+</ul>
+
+<h4>B. In the shader</h4>
+<p>This costs less, and your shader learns about contact shadow and stretch. First add a property:</p>
+<pre><code>[HideInInspector] _SheerSkinVertexCount("Deformer Vertex Count", Float) = 0</code></pre>
+<p>Then change the pass. This is a whole forward pass; the numbered lines are the new ones:</p>
+<pre class="hlsl"><code>HLSLPROGRAM
+#pragma target 4.5                                           // 1
+#pragma multi_compile_local_vertex _ _SHEERSKIN_DEFORM       // 2
+#pragma vertex Vertex
+#pragma fragment Fragment
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+TEXTURE2D(_BaseMap);
+SAMPLER(sampler_BaseMap);
+
+CBUFFER_START(UnityPerMaterial)
+    float4 _BaseMap_ST;
+    float _SheerSkinVertexCount;                             // 3
+CBUFFER_END
+
+// 4. After the CBUFFER, because it uses the count. With the Asset Store copy,
+//    the path starts with Assets/SheerWeave/ instead of Packages/com.sheerskin.suite/.
+#include "Packages/com.sheerskin.suite/Runtime/Shaders/Include/SheerSkinDeformInput.hlsl"
+
+struct Attributes
+{
+    float3 positionOS : POSITION;
+    float3 normalOS   : NORMAL;
+    float2 uv         : TEXCOORD0;
+    uint   vertexID   : SV_VertexID;                         // 5
+};
+
+struct Varyings
+{
+    float4 positionCS : SV_POSITION;
+    float3 normalWS   : TEXCOORD0;
+    float2 uv         : TEXCOORD1;
+    half   contactAO  : TEXCOORD2;
+};
+
+Varyings Vertex(Attributes input)
+{
+    // 6. Moves the position and the normal. From here on, use these two.
+    float3 positionOS = input.positionOS;
+    float3 normalOS = input.normalOS;
+    SheerSkinDeformData deform = SheerSkinApplyDeform(input.vertexID, positionOS, normalOS);
+
+    Varyings output;
+    output.positionCS = TransformObjectToHClip(positionOS);
+    output.normalWS = TransformObjectToWorldNormal(normalOS);
+    output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+    output.contactAO = deform.contactAO;
+    return output;
+}
+
+half4 Fragment(Varyings input) : SV_Target
+{
+    half3 normalWS = normalize(input.normalWS);
+    Light light = GetMainLight();
+    half3 diffuse = light.color * saturate(dot(normalWS, light.direction));
+    half4 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+    color.rgb *= (diffuse + SampleSH(normalWS)) * input.contactAO;
+    return color;
+}
+ENDHLSL</code></pre>
+
+<p><code>SheerSkinApplyDeform</code> returns:</p>
+<div class="scroll"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>contactAO</code></td><td>Contact shadow. 1 is none.</td></tr>
+<tr><td><code>strain</code></td><td>1 at rest, above 1 where the skin is stretched, below 1 where it is compressed</td></tr>
+<tr><td><code>bulge</code></td><td>0 at rest or pressed in, 1 where the skin is pushed out by 5 mm or more</td></tr>
+<tr><td><code>lift</code></td><td>For the pull shell only. Ignore it.</td></tr>
+</table></div>
+
+<p>Do the same in <b>every</b> pass, or shadows and depth come apart from the mesh. Each pass needs the same CBUFFER. ShadowCaster and DepthNormals use <code>SheerSkinApplyDeform</code> for the normal. For a position alone there is <code>SheerSkinApplyDeformPosition(vertexID, positionOS)</code>, and for last frame's position in MotionVectors <code>SheerSkinApplyPrevDeformPosition(vertexID, positionOS)</code>.</p>
+
+<p>Last, something has to turn the keyword on. The deformer binds its buffers, but only the stocking shaders have a component for the keyword, so add this one next to the deformer:</p>
+<pre class="cs"><code>using System.Collections.Generic;
+using SheerSkin;
+using UnityEngine;
+
+[RequireComponent(typeof(SkindentationDeformer))]
+[DefaultExecutionOrder(200)] // after the deformer, at 100
+public sealed class OwnShaderContact : MonoBehaviour
+{
+    private static readonly int CurrentId = Shader.PropertyToID("_SheerSkinDeformBuffer");
+    private static readonly int PreviousId = Shader.PropertyToID("_SheerSkinPrevDeformBuffer");
+
+    private readonly List&lt;Material&gt; copies = new List&lt;Material&gt;();
+    private SkindentationDeformer deformer;
+
+    // Copies, so that your material assets do not change.
+    private void Start()
+    {
+        deformer = GetComponent&lt;SkindentationDeformer&gt;();
+        var body = GetComponent&lt;SkinnedMeshRenderer&gt;();
+        Material[] materials = body.sharedMaterials;
+        for (int i = 0; i &lt; materials.Length; i++)
+        {
+            Material material = materials[i];
+            if (material == null || !material.HasProperty("_SheerSkinVertexCount") ||
+                StockingMaterialController.IsStockingShader(material.shader))
+                continue;
+
+            materials[i] = new Material(material);
+            copies.Add(materials[i]);
+        }
+        body.sharedMaterials = materials;
+    }
+
+    private void LateUpdate()
+    {
+        GraphicsBuffer current = deformer.CurrentOutput; // null while the deformer is off
+        foreach (Material material in copies)
+        {
+            if (current == null)
+            {
+                material.DisableKeyword(StockingMaterialController.DeformKeyword);
+                continue;
+            }
+
+            material.SetBuffer(CurrentId, current);
+            material.SetBuffer(PreviousId, deformer.PreviousOutput);
+            material.EnableKeyword(StockingMaterialController.DeformKeyword);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (Material material in copies)
+            Destroy(material);
+    }
+}</code></pre>
+
+<div class="note">
+<p>If the character <b>disappears</b>, the keyword is on without a buffer. Metal and Vulkan skip such a draw. Check that nobody saved <code>_SHEERSKIN_DEFORM</code> into your material.</p>
+</div>
+<p>For another complete example, see <code>Demo/Shaders/DeformedWire.shader</code>, which draws the wireframe of the second demo scene.</p>
+
+<!-- ================================================================ 4 -->
+<h2 id="api">4. C# Runtime API</h2>
+<p>The runtime classes are in the namespace <code>SheerSkin</code>. If your scripts have an assembly definition, add <code>SheerSkin.Runtime</code> to its references.</p>
+
+<h3 id="api-material">Denier, wetness and presets</h3>
+<p><code>StockingMaterialController</code> sits on the body. It works on private copies of the materials, so your assets do not change.</p>
+<div class="scroll"><table>
+<tr><th>Member</th><th>Meaning</th></tr>
+<tr><td><code>float Denier</code></td><td>10 is very sheer, 120 opaque</td></tr>
+<tr><td><code>float Wetness</code></td><td>0 to 1. Needs the <b>Wetness</b> module of the material.</td></tr>
+<tr><td><code>float StaticStrain</code></td><td>Multiplies the stretch. Above 1 shows more skin.</td></tr>
+<tr><td><code>Color StockingColor</code></td><td>Color of the yarn</td></tr>
+<tr><td><code>IReadOnlyList&lt;Material&gt; Materials</code></td><td>The copies. Empty while the component is disabled.</td></tr>
+<tr><td><code>void SetToon(bool useToon)</code></td><td>Switches between the PBR and the toon shader</td></tr>
+</table></div>
+
+<pre class="cs"><code>using SheerSkin;
+using UnityEngine;
+
+public sealed class Rain : MonoBehaviour
+{
+    [SerializeField] private StockingMaterialController stocking;
+    [SerializeField] private bool isRaining;
+
+    private void Update()
+    {
+        float target = isRaining ? 1f : 0f;
+        stocking.Wetness = Mathf.MoveTowards(stocking.Wetness, target, 0.2f * Time.deltaTime);
+    }
+}</code></pre>
+
+<div class="note">
+<p>The first value that you set makes the controller apply all four, over those in the material. The wizard has matched them to the preset. If you added the component yourself, set all four.</p>
+</div>
+
+<figure>
+<img src="images/03_knee_bend_stretch.png" width="1280" height="960" alt="A bent knee in a black stocking, with more skin showing over the kneecap">
+<figcaption>A bent knee stretches the cloth, and more skin shows. <code>StaticStrain</code> multiplies this effect.</figcaption>
+</figure>
+
+<h4>Change the preset while the game runs</h4>
+<pre><code>static bool StockingPresetCatalog.TryGetByName(string name, out StockingPreset preset)
+static void StockingPresetCatalog.ApplyTo(Material material, in StockingPreset preset,
+    Shader pbrShader, Shader toonShader)</code></pre>
+<pre class="cs"><code>using SheerSkin;
+using UnityEngine;
+
+public sealed class StockingWardrobe : MonoBehaviour
+{
+    [SerializeField] private StockingMaterialController stocking;
+    [SerializeField] private string worn = "02_Classic_40D_Black"; // as chosen in the wizard
+
+    [Header("From Runtime/Shaders of SheerWeave")]
+    [SerializeField] private Shader pbrShader;
+    [SerializeField] private Shader toonShader;
+
+    [Header("From Presets/Materials: those you use, so that a build includes them")]
+    [SerializeField] private Material[] presets;
+
+    public void Wear(string presetName)
+    {
+        if (!StockingPresetCatalog.TryGetByName(worn, out StockingPreset before) ||
+            !StockingPresetCatalog.TryGetByName(presetName, out StockingPreset after))
+            return;
+
+        foreach (Material material in stocking.Materials)
+        {
+            // The wizard has scaled the knit to this character. Keep that scale.
+            Vector2 tiling = material.GetVector("_WeaveTiling");
+            tiling = tiling / before.WeaveTiling * after.WeaveTiling;
+            StockingPresetCatalog.ApplyTo(material, after, pbrShader, toonShader);
+            material.SetVector("_WeaveTiling", tiling);
+        }
+
+        // The controller applies these itself, so it has to know them.
+        stocking.Denier = after.Denier;
+        stocking.StockingColor = after.StockingColor;
+        stocking.Wetness = after.Wetness;
+        worn = presetName;
+    }
+}</code></pre>
+
+<h3 id="api-tear">Tearing</h3>
+<figure>
+<img src="images/06_tear_types_showcase.png" width="1280" height="960" alt="Three legs: a ladder, a diagonal slash and a ragged hole in black stockings">
+<figcaption>From left: <code>TearType.Ladder</code>, <code>TearType.Slash</code>, <code>TearType.Hole</code>.</figcaption>
+</figure>
+
+<p><code>InteractiveRunController</code> sits on the body. Places and sizes are in UV units.</p>
+<pre><code>bool AddRun(Vector2 uv, float strength = 1f, float lengthScale = 1f)
+bool AddSlash(Vector2 startUV, Vector2 endUV, float strength = 1f, float widthScale = 1f)
+bool AddHole(Vector2 centerUV, float radius = 0.025f, float strength = 1f)
+
+bool TryPick(Ray ray, out RaycastHit hit)
+bool BeginDrag(Ray ray)
+void Drag(Ray ray)
+void EndDrag()
+void ClearRuns()
+
+TearType ActiveTearType   // what a drag makes: Ladder, Slash or Hole</code></pre>
+<ul>
+  <li>The <code>Add</code> methods tear at once, whatever the denier. They return false if 32 tears are still growing.</li>
+  <li>A drag has to pull far enough first, and heavy cloth resists longer. <b>Denier Durability</b> in the inspector sets by how much.</li>
+  <li><code>TryPick</code> and <code>BeginDrag</code> build a collision mesh of the current pose. Call them once per hit or click, not every frame.</li>
+</ul>
+<pre class="cs"><code>using SheerSkin;
+using UnityEngine;
+
+public sealed class StockingDamage : MonoBehaviour
+{
+    [SerializeField] private InteractiveRunController runs;
+    [SerializeField] private Camera view;
+
+    // A thorn, a claw, a bullet.
+    public void Hit(Vector3 from, Vector3 direction)
+    {
+        if (runs.TryPick(new Ray(from, direction), out RaycastHit hit))
+            runs.AddHole(hit.textureCoord, 0.025f);
+    }
+
+    // A cut along the path of the pointer. Call these three from your input code.
+    public void Press(Vector2 screen)
+    {
+        runs.ActiveTearType = InteractiveRunController.TearType.Slash;
+        runs.BeginDrag(view.ScreenPointToRay(screen));
+    }
+
+    public void Move(Vector2 screen) =&gt; runs.Drag(view.ScreenPointToRay(screen));
+
+    public void Release() =&gt; runs.EndDrag();
+
+    public void Repair() =&gt; runs.ClearRuns();
+}</code></pre>
+
+<h3 id="api-pull">Pinching and pulling</h3>
+<figure>
+<img src="images/07_pinch_pull_tent.png" width="1280" height="960" alt="Two fingers pulling a cone of sheer cloth off a thigh">
+<figcaption>Cloth held by <code>StockingPullDeformer</code>. The hand is part of the demo scenes.</figcaption>
+</figure>
+
+<p>Turn on <b>Pinch-pull shell</b> in the wizard. It adds an object with a <code>StockingShell</code> and a <code>StockingPullDeformer</code>. Scripts only talk to the second: the shell shows itself while the cloth is off the skin, and hides again.</p>
+<pre><code>void SetPullWorld(Vector3 anchorWorld, Vector3 targetWorld,
+    float radius = 0.085f, float breakDistance = 0.075f)   // every frame while held
+void SnapPullImmediate(Vector3 anchorWorld, Vector3 targetWorld, float radius = 0.085f)
+void ReleasePull()   // springs back
+void ClearPull()     // back at once
+
+bool IsPulling               // held
+bool IsActive                // held, or still springing back
+float CurrentStretchMeters
+float NormalizedTension      // 1 is the breaking distance
+Vector2 GrabbedUV            // set it when you take hold; the event reports it
+event Action&lt;Vector2, float&gt; OnOverStretchTear   // the UV, and how far it was pulled</code></pre>
+<ul>
+  <li>Distances are in meters. A <code>breakDistance</code> of 0 never tears.</li>
+  <li><code>SnapPullImmediate</code> skips the spring, for cutscenes and screenshots.</li>
+  <li><code>StockingShell.IsShown</code> tells whether the cloth is off the skin right now.</li>
+</ul>
+<pre class="cs"><code>using SheerSkin;
+using UnityEngine;
+
+public sealed class StockingPinch : MonoBehaviour
+{
+    [SerializeField] private Camera view;
+    [SerializeField] private InteractiveRunController runs; // on the body
+    [SerializeField] private StockingPullDeformer pull;     // on the shell
+
+    private Vector3 grabbed;
+    private Plane plane;
+    private bool isPinching;
+
+    private void OnEnable() =&gt; pull.OnOverStretchTear += Tear;
+
+    private void OnDisable() =&gt; pull.OnOverStretchTear -= Tear;
+
+    public void Press(Vector2 screen)
+    {
+        Ray ray = view.ScreenPointToRay(screen);
+        isPinching = runs.TryPick(ray, out RaycastHit hit);
+        if (!isPinching)
+            return;
+
+        grabbed = hit.point;
+        plane = new Plane(-ray.direction, hit.point);
+        pull.GrabbedUV = hit.textureCoord;
+    }
+
+    // Every frame while the button is down.
+    public void Move(Vector2 screen)
+    {
+        Ray ray = view.ScreenPointToRay(screen);
+        if (isPinching &amp;&amp; plane.Raycast(ray, out float distance))
+            pull.SetPullWorld(grabbed, ray.GetPoint(distance), 0.085f, 0.08f);
+    }
+
+    public void Release()
+    {
+        isPinching = false;
+        pull.ReleasePull();
+    }
+
+    private void Tear(Vector2 uv, float meters)
+    {
+        isPinching = false;
+        runs.AddRun(uv);
+    }
+}</code></pre>
+<p>This expects the leg to hold still. If it moves, store <code>grabbed</code> in the space of its bone. A pointer only moves across the screen, so cloth that faces the camera slides more than it lifts. <code>PinchDrag.cs</code> in <code>Demo/Runtime</code> shows how to give it a way off the skin.</p>
+
+<h3 id="api-contact">Contact</h3>
+<p>All fields of <code>SoftTissueContactor</code> are public, and you can change them every frame. <code>Strength</code>, from 0 to 1, is how tight a garter is.</p>
+<pre class="cs"><code>using SheerSkin;
+using UnityEngine;
+
+public sealed class GarterTightness : MonoBehaviour
+{
+    [SerializeField] private SoftTissueContactor left;
+    [SerializeField] private SoftTissueContactor right;
+
+    public void Set(float tightness) =&gt;
+        left.Strength = right.Strength = Mathf.Clamp01(tightness);
+}</code></pre>
+
+<h3 id="api-editor">Setup from an editor script</h3>
+<p><code>SheerSkinSetup.SetUpHumanoidCharacter</code> does what the wizard does, with the same options. It is in the assembly <code>SheerSkin.Editor</code>, so put the script in an <code>Editor</code> folder. This one sets up every selected body:</p>
+<pre class="cs"><code>using SheerSkin.Editor;
+using UnityEditor;
+using UnityEngine;
+
+public static class SetUpSelectedBodies
+{
+    [MenuItem("Tools/Set Up Selected Bodies")]
+    private static void Run()
+    {
+        SheerSkinSetup.AddMissingFeatures();
+        foreach (var body in Selection.GetFiltered&lt;SkinnedMeshRenderer&gt;(SelectionMode.Editable))
+        {
+            var options = new HumanoidSetupOptions
+            {
+                PresetName = "06_Silk_30D_IvoryWhite",
+                Hem = 0.7f,
+                AddPullShell = true
+            };
+            HumanoidSetupResult result = SheerSkinSetup.SetUpHumanoidCharacter(body, options);
+            foreach (string warning in result.Warnings)
+                Debug.LogWarning(warning, body);
+        }
+    }
+}</code></pre>
+
+<!-- ================================================================ 5 -->
+<h2 id="faq">5. Troubleshooting FAQ</h2>
+<p>Start with <a href="#diagnostics">Diagnostics</a>, which finds most setup mistakes by itself.</p>
+
+<h3 id="faq-editmode">1. Why does nothing deform in Edit Mode?</h3>
+<p>Contact, tears and pulls run in Play Mode and in players. The deformer creates its GPU buffers when it is enabled in Play Mode, hands them to the RenderGraph each frame, and releases them when it is disabled. In Edit Mode there are no buffers, so no pass is recorded, and you see the undeformed mesh. The stocking itself is a material, and looks the same in both modes.</p>
+<p>For a garter that never moves, <b>Tools &gt; SheerWeave &gt; Skindentation Baker</b> writes the dent into a blendshape on a copy of the mesh. You can see that in Edit Mode, and it needs no compute.</p>
+<p>If nothing deforms in <b>Play Mode</b> either, check these in order:</p>
+<ol>
+  <li>Diagnostics reports no missing renderer feature.</li>
+  <li>The box at the top of the Skindentation Deformer says that GPU deformation is ready.</li>
+  <li>The contactor is in the same scene as the character, and its <b>Strength</b> is above 0.</li>
+  <li>The red outline of the contactor, shown while it is selected, reaches into the skin.</li>
+</ol>
+
+<h3 id="faq-bleed">2. Why is the stocking on the torso or the clothes?</h3>
+<p>They share a material with the legs, and nothing tells the shader where the legs end. Turn on <b>Auto-bake leg coverage mask</b> in the wizard, and press <b>Set Up Character</b> again.</p>
+<p>If clothes are still covered, they follow the thigh bones, as skirts and shorts often do. The bake decides by bone weights, so it takes them for legs. Paint them out yourself:</p>
+<ol>
+  <li>Copy the mask from <code>Assets/SheerSkin/Masks</code> under another name, and paint the clothes black.</li>
+  <li>Assign the copy to <b>Coverage Mask</b> in the stocking material.</li>
+  <li>From then on, keep <b>Auto-bake leg coverage mask</b> off when you run the wizard, or it bakes a new mask.</li>
+</ol>
+
+<h3 id="faq-mirror">3. Why does a tear show on both legs?</h3>
+<p>Tears are drawn into a texture in UV space. If both legs use the same place in the texture, as mirrored models do, one tear shows on both. The wizard warns about this.</p>
+<ul>
+  <li><b>To fix it,</b> give each leg its own place between 0 and 1 in your modeling tool, and lay out the skin textures to match. Moving one leg to the next UV tile does not help, because the texture repeats.</li>
+  <li><b>To live with it,</b> turn off <b>Interactive runs</b> in the wizard, and remove the Interactive Run Controller if it is already there. Everything else works with shared UVs.</li>
+</ul>
+
+<h3 id="faq-compat">4. Does it work in URP Compatibility Mode?</h3>
+<p>No. All passes are RenderGraph passes, and Compatibility Mode skips those: the stocking still shows, but nothing deforms or tears.</p>
+<p>Unity 6.3 has no Compatibility Mode unless the project defines <code>URP_COMPATIBILITY_MODE</code>. A project upgraded from an older version may. Remove it from <b>Project Settings &gt; Player &gt; Other Settings &gt; Scripting Define Symbols</b>, for each platform.</p>
+
+<h3 id="faq-gc">5. Why does the profiler show 40 B of garbage per frame?</h3>
+<p>It depends on two settings of the character's Skinned Mesh Renderer:</p>
+<div class="scroll"><table>
+<tr><th>Skinned Motion Vectors</th><th>Update When Offscreen</th><th>Garbage per frame</th></tr>
+<tr><td>Off</td><td>On</td><td>0 B after warm-up with steady blend shape weights</td></tr>
+<tr><td colspan="2">Any other combination</td><td>40 B for each character</td></tr>
+</table></div>
+<p>With motion vectors, Unity swaps two skinning buffers every frame. Without <b>Update When Offscreen</b>, it pauses skinning while the character is out of view. Either way the deformer has to ask Unity for the buffer again, and Unity answers with a new 40-byte object.</p>
+<p>A blend shape weight change also makes the deformer fetch the buffer on that frame and the next, allocating a wrapper each time.</p>
+<p>Choose 0 B if you do not use TAA, motion blur or a temporal upscaler. If you do, leave motion vectors on, or animated skin can smear. The wizard leaves both settings as they are.</p>
+
+<h3 id="faq-decal">6. What about decals, Deferred and the order of passes?</h3>
+<p><b>Deferred.</b> Both stocking shaders always render forward, because URP's G-buffer cannot store skin and cloth in one pixel. In Deferred, URP draws them after its lighting pass, and they look the same.</p>
+<p><b>Decals.</b> The stocking shaders do not read URP's decal buffers, so DBuffer decals do not show on them, and in Deferred none do. In Forward and Forward+, set <b>Technique</b> on URP's Decal feature to <b>Screen Space</b>: it draws decals over the finished opaque image.</p>
+<p><b>Order.</b> In each frame:</p>
+<ol>
+  <li>Before culling, the feature binds this frame's buffers.</li>
+  <li>At <code>RenderPassEvent.BeforeRendering</code>, the compute passes run in the order of <a href="#dataflow">the diagram</a>.</li>
+  <li>URP renders shadows, depth, opaque and transparent objects as usual.</li>
+</ol>
+<p>So a pass of yours sees the deformed character at any later event. If it also runs at <code>BeforeRendering</code>, put your feature below SheerWeave in the list of the renderer.</p>
+
+<h3 id="faq-garter">7. How do I tune the pressure and the bulge of a garter?</h3>
+<p>Select <code>Garter Left</code> for how the garter presses:</p>
+<div class="scroll"><table>
+<tr><th>Soft Tissue Contactor</th><th>Wizard</th><th>Effect</th></tr>
+<tr><td>Strength</td><td class="num">0.55</td><td>Tightness, from 0 to 1. This is the <b>Band Tightness</b> slider of the demo scenes (<code>BandTightness</code>).</td></tr>
+<tr><td>Band Thickness</td><td class="num">7.5% of Radius</td><td>Depth of the groove at full strength</td></tr>
+<tr><td>Half Length</td><td class="num">25% of Radius</td><td>Half the height of the groove</td></tr>
+</table></div>
+<p>Change the <code>SoftTissueProfile</code> for how the skin answers. The wizard makes <code>Assets/SheerSkin/Profiles/DefaultSoftTissue</code>, which all characters share, so duplicate it and assign the copy to <b>Profile</b> on the deformer to change one character alone.</p>
+<div class="scroll"><table>
+<tr><th>Soft Tissue Profile</th><th>Default</th><th>Effect</th></tr>
+<tr><td>Stiffness</td><td class="num">1.1</td><td>Multiplies every dent. Higher values dent <b>more</b>.</td></tr>
+<tr><td>Bulge Radius</td><td class="num">0.039 m</td><td>Width of the rim. The volume stays the same, so a wider rim is flatter.</td></tr>
+<tr><td>Bulge Gain</td><td class="num">1.02</td><td>Height of the rim. 0 is none.</td></tr>
+<tr><td>Max Displacement</td><td class="num">0.06 m</td><td>The most that skin can move</td></tr>
+<tr><td>Spring Frequency, Damping Ratio</td><td class="num">5, 0.85</td><td>How fast skin follows, and how much it wobbles</td></tr>
+<tr><td>Ambient Occlusion Strength</td><td class="num">15</td><td>Darkness of the contact shadow</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>You see</th><th>Change</th></tr>
+<tr><td>A step above the garter, like a shelf</td><td>Bulge Radius to 0.052 and Ambient Occlusion Strength to 12, as in the demo scenes. If it is still there, lower Strength.</td></tr>
+<tr><td>Hardly any dent</td><td>Raise Strength, then Band Thickness</td></tr>
+<tr><td>Skin shows through the garter mesh</td><td>Scale the mesh up a little, or raise Strength. See <a href="#recipe-lace">Recipe 1</a>.</td></tr>
+<tr><td>Skin shakes when the character walks</td><td>Damping Ratio to 1 or more</td></tr>
+</table></div>
+
+<h3 id="faq-gpu">8. Why are there no GPU times on Metal?</h3>
+<p>On Metal, Unity does not report how long a compute pass takes, so the GPU columns of the benchmark stay empty. Measure on Windows, with Direct3D 12 or Vulkan:</p>
+<ol>
+  <li>Choose <b>Tools &gt; SheerWeave &gt; Demo Scenes &gt; 03 Performance Benchmark</b>.</li>
+  <li>In <b>File &gt; Build Profiles</b>, make this scene the first in the list, turn on <b>Development Build</b>, and build. Release players strip the measurements.</li>
+  <li>Close everything else that uses the GPU, and start the player:
+<pre><code>YourGame.exe -sheerskin-benchmark -force-d3d12
+YourGame.exe -sheerskin-benchmark -force-vulkan</code></pre></li>
+</ol>
+<p>It measures three load cases for 600 frames each, once with the deformers and once without. Then it saves <code>BenchmarkResult_[time].json</code> and <code>.csv</code>, and quits. The player log says where. Without <code>-sheerskin-benchmark</code> it stays open, and shows the results with an <b>Export JSON and CSV</b> button.</p>
+<p>On a Mac, use the Metal capture of Xcode instead, and look for the passes that start with <code>SheerSkin.</code></p>
+
+<h3 id="diagnostics">Diagnostics</h3>
+<p><b>Tools &gt; SheerWeave &gt; Diagnostics</b> checks the project and the open scene:</p>
+<div class="scroll"><table>
+<tr><th>It checks</th><th>If it fails</th></tr>
+<tr><td>URP is active</td><td>Assign a URP asset in <b>Project Settings &gt; Graphics</b></td></tr>
+<tr><td>Each URP renderer has the SheerWeave feature</td><td>Press <b>Add Feature to URP Renderers</b> in the Setup Wizard</td></tr>
+<tr><td>The device has compute shaders</td><td>Contact runs on the CPU, and tears are off</td></tr>
+<tr><td>Both stocking shaders compile</td><td>Reimport SheerWeave</td></tr>
+<tr><td>All 15 presets are there</td><td><b>Tools &gt; SheerWeave &gt; Rebuild 15 Presets</b></td></tr>
+<tr><td>Each deformer fits its mesh</td><td>Press <b>Rebake Topology</b> on the deformer</td></tr>
+<tr><td>Something can press on the skin</td><td>Add a Soft Tissue Contactor to the scene</td></tr>
+</table></div>
+<p><b>Copy Report</b> copies the results with your Unity version, URP version, graphics API and GPU. Paste it into your message when you ask for <a href="#support">support</a>.</p>
+
+<h2 id="support">6. Support</h2>
+<p>yurudev.unity@gmail.com · X: @yurudev_</p>
+<p>To report a bug, open <b>Tools &gt; SheerWeave &gt; Diagnostics</b>, press <b>Copy Report</b> and paste the report into your email or message. The report holds your Unity version, URP version, graphics API, GPU and the check results. Add what you did and what you saw.</p>
+
+<hr>
+<p class="subtitle">SheerWeave 1.0.0 is made by YuruDev, a solo developer of shader and physics tools for Unity. YuruDev's background is graduate research in haptics, the study of touch.</p>
+</main>
+</div>
+</body>
+</html>

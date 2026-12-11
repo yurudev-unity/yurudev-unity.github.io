@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YuruDev — Unity 6 URP Shaders &amp; Interactive Surface Physics</title>
+  <meta name="description" content="Independent Unity 6 URP shader and interactive surface physics developer. Creator of SheerWeave URP." />
+  <link rel="icon" type="image/png" href="assets/avatar.png" />
+  <style>
+    :root {
+      --bg: #0e1119;
+      --panel: #151a26;
+      --panel-2: #1b2232;
+      --border: #283248;
+      --text: #eef2fb;
+      --muted: #9aa7c4;
+      --accent: #7cc4fa;
+      --accent-soft: rgba(124, 196, 250, 0.14);
+      --maxw: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172034 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 17, 25, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      image-rendering: pixelated;
+      border: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.94rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 40px;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 196, 250, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 28px;
+      max-width: 720px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+    .btn:hover { background: var(--panel-2); text-decoration: none; }
+    .btn.primary {
+      background: var(--accent);
+      color: #0b111c;
+      border-color: transparent;
+    }
+    .btn.primary:hover { filter: brightness(1.06); }
+
+    .hero-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    section {
+      padding: 52px 0;
+      border-top: 1px solid rgba(40, 50, 72, 0.65);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #0a0d14;
+    }
+    .card figcaption {
+      padding: 16px 18px 18px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .spec {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .spec .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec .value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-box h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .contact-box p { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid rgba(40, 50, 72, 0.65);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <img src="assets/avatar.png" alt="YuruDev icon" />
+        <span>YuruDev</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#samples">Work Samples</a>
+        <a href="#specs">Technical Specs</a>
+        <a href="sheerweave/index.html">Documentation</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top: none;">
+      <div class="kicker">Unity 6.3 LTS · URP RenderGraph</div>
+      <h1>SheerWeave — Tights, Stockings &amp; Sheer Fabric URP</h1>
+      <p class="lead">
+        Independent Unity shader and surface physics tooling by YuruDev. Built from a background in haptics research,
+        SheerWeave combines physically motivated denier optics, GPU soft-tissue skindentation, interactive pinch-pull
+        deformation, and procedural knit runs in a clean Unity 6 URP RenderGraph toolkit.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="sheerweave/index.html">Open SheerWeave User Guide</a>
+        <a class="btn" href="#samples">View Work Samples</a>
+        <a class="btn" href="#contact">Support &amp; Contact</a>
+      </div>
+      <div class="hero-frame">
+        <img src="assets/sheerweave_cover.jpg" alt="SheerWeave URP toolkit showcase captured in Unity 6.3 LTS" />
+      </div>
+    </section>
+
+    <section id="samples">
+      <h2>Work Samples</h2>
+      <p class="section-desc">
+        All renders below are real-time captures from Unity 6.3 LTS (6000.3.30f1) running URP in RenderGraph mode.
+      </p>
+      <div class="grid">
+        <figure class="card">
+          <img src="assets/sample_presets.jpg" alt="15 PBR & Toon Presets" loading="lazy" />
+          <figcaption>
+            <h3>15 PBR & Toon Presets</h3>
+            <p>Denier 15D–80D, fishnet, ribbed, floral lace, gloss, and anime toon materials.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/sample_skindentation.jpg" alt="GPU Soft-Tissue Skindentation" loading="lazy" />
+          <figcaption>
+            <h3>GPU Soft-Tissue Skindentation</h3>
+            <p>Real-time band indentation with volume-preserving bulge and contact ambient occlusion.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/sample_pinch.jpg" alt="Interactive Pinch-Pull Shell" loading="lazy" />
+          <figcaption>
+            <h3>Interactive Pinch-Pull Shell</h3>
+            <p>Compute-driven cloth tenting with automatic tear threshold and clean low-poly clearance.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/sample_runs.jpg" alt="Procedural Ladder, Slash & Hole Runs" loading="lazy" />
+          <figcaption>
+            <h3>Procedural Ladder, Slash & Hole Runs</h3>
+            <p>GPU-propagated knit damage driven by strain and interactive dragging.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/sample_humanoid.jpg" alt="5-Minute Humanoid Setup" loading="lazy" />
+          <figcaption>
+            <h3>5-Minute Humanoid Setup</h3>
+            <p>Auto-detects left/right leg rigs, preserves skin textures, and supports standing/walk/seated poses.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/sample_denier.jpg" alt="Physically Motivated Denier Optical Model" loading="lazy" />
+          <figcaption>
+            <h3>Physically Motivated Denier Optical Model</h3>
+            <p>Viewing-angle transmission and micro-weave normal anti-aliasing across 15D, 40D, and 80D.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="specs">
+      <h2>Technical Specifications &amp; Architecture</h2>
+      <p class="section-desc">
+        Engineered for clean integration into production Unity 6 URP projects with zero steady-state managed allocations
+        and self-contained assembly definitions.
+      </p>
+      <div class="spec-grid">
+        <div class="spec">
+          <div class="label">Engine &amp; Pipeline</div>
+          <div class="value">Unity 6.3 LTS · URP 17.3 RenderGraph</div>
+        </div>
+        <div class="spec">
+          <div class="label">Material Presets</div>
+          <div class="value">15 PBR &amp; Toon Materials</div>
+        </div>
+        <div class="spec">
+          <div class="label">Runtime Allocation</div>
+          <div class="value">0 B Steady-State GC</div>
+        </div>
+        <div class="spec">
+          <div class="label">Documentation</div>
+          <div class="value"><a href="sheerweave/index.html">Offline &amp; Web Visual Guide</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>About &amp; Contact</h2>
+      <div class="contact-box">
+        <div>
+          <h3>About YuruDev</h3>
+          <p>
+            YuruDev is an independent developer creating Unity 6 URP shaders and interactive surface deformation tools.
+            With a background in haptics research, the focus is on believable contact feel, predictable GPU budgets,
+            and straightforward character setup workflows.
+          </p>
+        </div>
+        <div>
+          <h3>Support &amp; Inquiries</h3>
+          <p>
+            Email: <a class="mono" href="mailto:yurudev.unity@gmail.com">yurudev.unity@gmail.com</a><br />
+            Updates: <a class="mono" href="https://x.com/yurudev_" target="_blank" rel="noopener noreferrer">@yurudev_</a>
+          </p>
+          <p>
+            For bug reports or setup help, please include the system summary from
+            <span class="mono">Tools &gt; SheerWeave &gt; Diagnostics</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© YuruDev — Independent Unity URP Tools</span>
+    <span>Contact: <a href="mailto:yurudev.unity@gmail.com">yurudev.unity@gmail.com</a></span>
+  </footer>
+</body>
+</html>
