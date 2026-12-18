@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b111a">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<title>HydraKit Fluid — GPU Water &amp; Liquid Pouring for Unity URP</title>
+<meta name="description" content="Set up GPU water, real-time liquid mixing, underwater camera effects and rain in Unity 6 URP with the HydraKit Fluid guide by YuruDev.">
+<link rel="canonical" href="https://yurudev-unity.github.io/hydrakit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HydraKit Fluid">
+<meta property="og:title" content="HydraKit Fluid — GPU Water &amp; Liquid Pouring for Unity URP">
+<meta property="og:description" content="Set up GPU water, real-time liquid mixing, underwater camera effects and rain in Unity 6 URP with the HydraKit Fluid guide by YuruDev.">
+<meta property="og:url" content="https://yurudev-unity.github.io/hydrakit/">
+<meta property="og:image" content="https://yurudev-unity.github.io/hydrakit/images/social_1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HydraKit Fluid promotional banner featuring the Unity harbour demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@yurudev_">
+<style>
+:root {
+  --bg: #0B111A;
+  --panel: #111827;
+  --panel-2: #172031;
+  --line: #243044;
+  --text: #E5E9F0;
+  --muted: #94A3B8;
+  --teal: #2DD4BF;
+  --amber: #F59E0B;
+  --violet: #A78BFA;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+code, kbd, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+}
+code { background: #0E1624; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: #CFFAF3; }
+kbd { background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; color: var(--text); }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+nav.toc {
+  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+  padding: 28px 18px 28px 24px; border-right: 1px solid var(--line);
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc li { counter-increment: toc; margin: 2px 0; }
+nav.toc li a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+nav.toc li a:hover { background: var(--panel); color: var(--text); text-decoration: none; }
+.kicker { color: var(--teal); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+section { padding: 46px 0 6px; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+h2 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h3 { font-size: 19px; margin: 26px 0 8px; }
+p { margin: 0 0 14px; }
+.sub { color: var(--muted); margin-bottom: 22px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; min-width: 0; }
+.card h3 { margin-top: 0; }
+.card .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bg); background: var(--teal); border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+.card .tag.amber { background: var(--amber); }
+.card .tag.violet { background: var(--violet); }
+.card .tag.slate { background: #CBD5E1; }
+.card .pkg { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.card ul { margin: 6px 0 0; padding-left: 18px; }
+.card li { margin: 3px 0; }
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding: 14px 18px 14px 64px; margin-bottom: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+ol.steps > li::before { content: counter(step); position: absolute; left: 18px; top: 13px; width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: var(--bg); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+ol.steps .time { float: right; color: var(--muted); font-size: 13px; margin-left: 12px; }
+.path { color: var(--amber); font-weight: 600; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 14.5px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--panel-2); color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.good { color: var(--teal); font-weight: 700; }
+td.nowrap { white-space: nowrap; }
+.note { border-left: 3px solid var(--amber); background: #17140B; padding: 12px 16px; border-radius: 0 10px 10px 0; color: #F5E6C8; margin: 12px 0 18px; }
+.note.teal { border-left-color: var(--teal); background: #0C1A1C; color: #CFFAF3; }
+.diagram { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 6px 0 18px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .grid2, .grid4 { grid-template-columns: 1fr; }
+}
+.a11y-skip { position: absolute; top: .75rem; left: 1rem; z-index: 5; padding: .75rem 1rem; background: var(--text); color: var(--bg); transform: translateY(-160%); }
+.a11y-skip:focus { transform: translateY(0); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.site-header { background: #0b111a; border-bottom: 1px solid var(--line); }
+.site-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; max-width: 1320px; margin: auto; padding: 10px clamp(16px, 4vw, 48px); }
+.site-brand { color: var(--text); font-size: 20px; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; }
+.site-brand span, .landing h1 span { color: var(--teal); }
+.site-nav { display: flex; align-items: center; gap: clamp(8px, 3vw, 30px); }
+.site-nav a { color: var(--text); padding: 10px 0; font-size: 14px; }
+.landing { position: relative; display: grid; align-items: center; min-height: clamp(420px, 51vw, 640px); isolation: isolate; overflow: hidden; padding: 0; border-bottom: 1px solid var(--line); }
+.landing > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 53%; z-index: -2; }
+.landing::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #080e17 3%, #080e17ed 30%, #080e1766 65%, transparent 100%); }
+.landing-inner { width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(40px, 8vw, 112px) clamp(20px, 7vw, 102px); }
+.landing h1 { max-width: 13ch; margin: 0 0 16px; color: #f8fafc; font-size: clamp(46px, 7.4vw, 96px); font-weight: 800; line-height: .99; letter-spacing: -.06em; text-wrap: balance; }
+.landing .kicker { margin: 0 0 18px; }
+.landing-description { max-width: 39ch; margin-bottom: 24px; color: #d0dbea; font-size: clamp(16px, 2vw, 20px); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 15px; border-radius: 8px; border: 1px solid #75859b; background: #101a28; color: #f2f6fb; font-weight: 700; font-size: 14px; }
+.actions a.primary { border-color: var(--teal); background: var(--teal); color: #062320; }
+.actions a:hover { filter: brightness(1.12); }
+.layout { scroll-margin-top: 12px; }
+.toc .toc-label { margin: 0 10px 9px; font-size: 14px; color: var(--text); font-weight: 700; }
+.toc li a { min-height: 36px; }
+.guide { min-width: 0; padding: 0 clamp(20px, 4vw, 48px) 58px; }
+.guide section { scroll-margin-top: 16px; padding-bottom: 24px; }
+.guide-intro { margin-top: 40px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.guide-intro p { max-width: 72ch; color: var(--muted); }
+.guide code, .guide .path { overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; margin-bottom: 18px; }
+.table-scroll table { margin-bottom: 0; }
+.table-scroll--wide table { min-width: 590px; }
+.support-links { display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 6px; font-weight: 650; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.site-footer .site-bar { padding-block: 16px; }
+@media (max-width: 980px) {
+  nav.toc { padding: 16px clamp(10px, 3vw, 30px); overflow-y: visible; }
+  nav.toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4px; }
+  nav.toc li a { min-height: 44px; display: flex; align-items: center; }
+}
+@media (max-width: 600px) {
+  .site-bar { padding-block: 5px; }
+  .site-brand { font-size: 18px; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 3px; }
+  .landing { min-height: 525px; align-items: end; }
+  .landing > img { object-position: 58% top; }
+  .landing::before { background: linear-gradient(180deg, #080e171a 0%, #080e173d 21%, #080e17 77%); }
+  .landing-inner { padding-bottom: 32px; }
+  .landing h1 { font-size: clamp(37px, 10vw, 59px); }
+  .landing .kicker { margin-bottom: 11px; font-size: 11px; letter-spacing: .1em; }
+  .guide { padding-inline: 16px; }
+  .guide-intro { margin-top: 24px; }
+  .guide section { padding-top: 30px; }
+  th, td { padding-inline: 9px; }
+  .card { padding: 14px; }
+  ol.steps > li { padding: 12px 12px 12px 44px; }
+  ol.steps > li::before { left: 10px; top: 12px; width: 24px; height: 24px; }
+  ol.steps .time { float: none; display: block; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body id="top">
+<a class="a11y-skip" href="#guide">Skip to guide</a>
+<header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="#top">HydraKit <span>Fluid</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="#quickstart">QuickStart</a>
+      <a href="#guide">Guide</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="landing" aria-labelledby="landing-title">
+    <img src="images/04_unified_harbor_overview.png" width="1280" height="720" fetchpriority="high" alt="The HydraKit harbour scene with a boat, a dockside pouring station and violet dye drifting across the water.">
+    <div class="landing-inner">
+      <p class="kicker">Unity 6 URP · YuruDev</p>
+      <h1 id="landing-title">GPU water &amp; <span>liquid pouring</span></h1>
+      <p class="landing-description">Scoop water from a harbour, pour a wide sheet over a table, and fill a floating vessel until it sinks. HydraKit Fluid brings those interactions into one Unity scene.</p>
+      <div class="actions">
+        <a class="primary" href="#quickstart">5-minute QuickStart</a>
+        <a href="#hero">Explore the harbour demo</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout" id="guide" tabindex="-1">
+    <nav class="toc" aria-label="Guide contents">
+      <p class="toc-label">In this guide</p>
+      <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#quickstart">5-Minute QuickStart</a></li>
+    <li><a href="#modules">The Four Modules</a></li>
+    <li><a href="#rendergraph">URP RenderGraph Setup</a></li>
+    <li><a href="#tabletop">Tabletop Liquids</a></li>
+    <li><a href="#bridge">World ↔ Container Bridge</a></li>
+    <li><a href="#hero">Hero Demo Scene</a></li>
+    <li><a href="#performance">Performance</a></li>
+    <li><a href="#diagnostics">Diagnostics &amp; Troubleshooting</a></li>
+    <li><a href="#support">Support</a></li>
+  </ol>
+    </nav>
+
+    <article class="guide" aria-label="HydraKit Fluid user guide">
+      <header class="guide-intro" id="overview">
+        <h2>HydraKit Fluid 1.0.0 User Guide</h2>
+        <p>Set up the four modules, explore the unified harbour, and connect the simulation to your own scene.</p>
+        <h3>Requirements</h3>
+  <table>
+    <tr><th>Item</th><th>Requirement</th></tr>
+    <tr><td>Unity</td><td>Unity 6.3 LTS (<code>6000.3.30f1+</code>)</td></tr>
+    <tr><td>Render pipeline</td><td>URP <code>17.3+</code> with native RenderGraph and Compatibility Mode off.</td></tr>
+    <tr><td>GPU</td><td>Compute shaders and GPU read/write texture support. GPU-driven edge drips also need async GPU readback.</td></tr>
+    <tr><td>Platform</td><td>Verified on macOS Metal (Apple M2 Max). DX12, Vulkan and mobile are unverified.</td></tr>
+    <tr><td>Input</td><td>Sample controls use Input System when active or the legacy Input Manager when enabled. The fluid runtime runs independently of both.</td></tr>
+  </table>
+  <p>URP 17.3 brings in these Unity Registry packages as transitive dependencies. If one is missing or disabled, open <b>Package Manager</b> and install the verified version from the Unity Registry by package ID.</p>
+  <div class="table-scroll table-scroll--wide" tabindex="0" role="region" aria-label="Package ID table">
+  <table>
+    <tr><th>Package ID</th><th>URP 17.3 dependency</th><th>Verified version</th></tr>
+    <tr><td><code>com.unity.burst</code></td><td>1.8.14+</td><td>1.8.31</td></tr>
+    <tr><td><code>com.unity.collections</code></td><td>2.4.3+</td><td>2.7.1</td></tr>
+    <tr><td><code>com.unity.mathematics</code></td><td>1.3.2+</td><td>1.3.3</td></tr>
+  </table>
+  </div>
+      </header>
+
+<section id="quickstart">
+  <h2>5-Minute QuickStart</h2>
+  <p class="sub">From an empty URP project to a running harbour, then your own scene.</p>
+  <ol class="steps">
+    <li><span class="time">~1 min</span><b>Create or open a URP project.</b> Use Unity 6.3 LTS and URP 17.3+ with RenderGraph. Check the Unity packages in <a href="#overview">Requirements</a>.</li>
+    <li><span class="time">~1 min</span><b>Import HydraKit Fluid.</b> In Package Manager, open <i>My Assets</i>, then download and import. The four modules install under <code>Assets/HydraKitFluid/Modules/</code>.</li>
+    <li><span class="time">~30 s</span><b>Run the URP setup.</b> Open <span class="path">Tools › HydraKit Fluid › Setup Wizard</span> and click <b>Apply URP Setup</b>. This configures Fluid Core, Water Interaction and Pour &amp; Fill on the active renderer. It enables depth and opaque textures, underwater effects and lens droplets.</li>
+    <li><span class="time">~1 min</span><b>Play the hero scene.</b> Choose <span class="path">Tools › HydraKit Fluid › Open Unified Hero Scene</span> or open <code>Assets/HydraKitFluid/Samples/HeroDemo/Scenes/00_HydraKit_UnifiedHero.unity</code>. Press Play. Keys <kbd>1</kbd>–<kbd>4</kbd> pick a station, <kbd>T</kbd> toggles the camera tour and <kbd>R</kbd> restarts all stations.</li>
+    <li><span class="time">~1.5 min</span><b>Set up your scene.</b> Use the scene and container actions below.</li>
+  </ol>
+  <h3>Setup Wizard actions</h3>
+  <table>
+    <tr><th>Action</th><th>Use</th></tr>
+    <tr><td><b>Add Stream-to-Water Impact</b></td><td>Add once per scene so pours create water ripples, bubbles, foam and dye.</td></tr>
+    <tr><td><b>Add Rain Ripples</b></td><td>Add <code>RainRippleEmitter</code>. Position it within the water volume's vertical bounds and adjust coverage and rain intensity.</td></tr>
+    <tr><td><b>Add Underwater &amp; Lens FX</b></td><td>Set up depth and opaque textures on a base Game camera. Run Apply URP Setup first, then test the camera effects in Play mode.</td></tr>
+    <tr><td><b>Add Scoop to Selected Container</b></td><td>Select a Liquid Container with a Spout Rim. Dipping the rim takes in water.</td></tr>
+    <tr><td><b>Make Selected Container Buoyant</b></td><td>Use the selected container's dry mass and displacement to float it and allow wave overtopping.</td></tr>
+    <tr><td><b>Add Exterior Drips to Selected Container</b></td><td>Add <code>VesselExteriorDripController</code> to the selected container for runoff and condensation.</td></tr>
+    <tr><td><b>Add Recipe Matcher to Selected Container</b></td><td>Add <code>LiquidRecipeMatcher</code> to the selected container. Assign the recipe and connect <code>OnRecipeMatched</code>.</td></tr>
+  </table>
+  <div class="note teal">Something looks wrong? Open <span class="path">Tools › HydraKit Fluid › Diagnostics &amp; Report</span> and click <b>Copy Report</b>. It lists Unity, URP, graphics API, package versions, renderer feature status and scene counts in one block you can paste into a support mail.</div>
+</section>
+
+<section id="modules">
+  <h2>The Four Modules</h2>
+  <p class="sub">Four modules with separate assembly definitions. Fluid Core provides the contracts that connect Water Interaction and Pour &amp; Fill to the Bridge.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 960 330" role="img" aria-label="Module dependencies: Bridge depends on Water Interaction, Pour and Fill and Core; both of those depend on Core.">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+        </marker>
+      </defs>
+      <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+        <rect x="330" y="16" width="300" height="78" rx="12" fill="#1E1B33" stroke="#A78BFA" stroke-width="1.5"/>
+        <text x="480" y="48" text-anchor="middle" fill="#E5E9F0" font-size="18" font-weight="700">Fluid Bridge</text>
+        <text x="480" y="72" text-anchor="middle" fill="#94A3B8" font-size="13">Scoop · Stream impact · Buoyant containers</text>
+
+        <rect x="40" y="124" width="300" height="78" rx="12" fill="#0C1F22" stroke="#2DD4BF" stroke-width="1.5"/>
+        <text x="190" y="156" text-anchor="middle" fill="#E5E9F0" font-size="18" font-weight="700">Water Interaction</text>
+        <text x="190" y="180" text-anchor="middle" fill="#94A3B8" font-size="13">Gerstner sea · Buoyancy · Wetness</text>
+
+        <rect x="620" y="124" width="300" height="78" rx="12" fill="#221A0B" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="770" y="156" text-anchor="middle" fill="#E5E9F0" font-size="18" font-weight="700">Pour &amp; Fill</text>
+        <text x="770" y="180" text-anchor="middle" fill="#94A3B8" font-size="13">Containers · Pour streams · Spills</text>
+
+        <rect x="180" y="236" width="600" height="78" rx="12" fill="#111827" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="480" y="268" text-anchor="middle" fill="#E5E9F0" font-size="18" font-weight="700">Fluid Core</text>
+        <text x="480" y="292" text-anchor="middle" fill="#94A3B8" font-size="13">GPU shallow water · Dye · Spill surfaces · Whitewater · zero-GC queues</text>
+
+        <path d="M380,94 L260,122" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+        <path d="M580,94 L700,122" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+        <path d="M480,94 L480,234" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+        <path d="M190,202 L290,234" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+        <path d="M770,202 L670,234" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+        <text x="24" y="30" fill="#64748B" font-size="12">Arrows point to the package that is used.</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="grid4">
+    <div class="card">
+      <span class="tag slate">Core</span>
+      <h3>Fluid Core <span class="pkg mono">com.hydrakit.fluid.core</span></h3>
+      <ul>
+        <li>One GPU shallow-water simulation for open water, a walled basin and world dye. The default open-water grid is 512 × 512 over 48 m and follows the camera.</li>
+        <li>Up to 4 active Tier 2 spill surfaces at once, each with edge drips.</li>
+        <li>A pool of 49,152 GPU whitewater particles for foam, spray and bubbles.</li>
+        <li>Zero-GC command queues include <code>FluidStampQueue</code>, <code>FluidWhitewaterQueue</code> and <code>FluidDyeQueue</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Water</span>
+      <h3>Water Interaction <span class="pkg mono">com.hydrakit.water-interaction</span></h3>
+      <ul>
+        <li>CPU Gerstner ocean with an 8-wave non-repeating <i>Moderate</i> spectrum (27.3 m to 1.45 m wavelengths), plus Flat and Storm presets.</li>
+        <li>Buoyant bodies that match the rendered waves, wet surfaces and dry boat hulls through exclusion volumes.</li>
+        <li>Hands its ripple and foam work to Fluid Core when Core is active.</li>
+        <li>Underwater Split Waterline, exit-triggered lens droplets and GPU rain impacts.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag amber">Pour</span>
+      <h3>Pour &amp; Fill <span class="pkg mono">com.hydrakit.pour-fill</span></h3>
+      <ul>
+        <li>Volume-based containers support sloshing, live blending, up to three density bands and a Spout Rim that sets where liquid leaves.</li>
+        <li>Ratio-based recipes, exterior drips and condensation.</li>
+        <li>Pour streams as a round tube, a wide 2D sheet, or a stacked viscous coil.</li>
+        <li>Tier 1 projected puddles anywhere, and Tier 2 simulated spill surfaces on tables.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag violet">Bridge</span>
+      <h3>Fluid Bridge <span class="pkg mono">com.hydrakit.fluid.bridge</span></h3>
+      <ul>
+        <li>Containers can scoop water, pour into the sea, float and sink.</li>
+        <li>Holds the Welcome window, the Setup Wizard and the Diagnostics window.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rendergraph">
+  <h2>URP RenderGraph Setup</h2>
+  <p class="sub">HydraKit uses native URP RenderGraph with <code>RecordRenderGraph</code>, <code>AddUnsafePass: 0</code> and <code>Compatibility Mode: 0</code>.</p>
+  <p>To configure your active URP renderer, open <span class="path">Tools › HydraKit Fluid › Setup Wizard</span> and click <b>Apply URP Setup</b>. Fluid Core receives scene data through <code>FluidCoreSceneBridge</code>.</p>
+  <div class="table-scroll table-scroll--wide" tabindex="0" role="region" aria-label="Renderer feature table">
+  <table>
+    <tr><th>Renderer feature</th><th>From</th><th>Injection point</th><th>What it does</th></tr>
+    <tr><td><b>HydraKit Fluid Core</b></td><td>Fluid Core</td><td><code>BeforeRenderingPrePasses</code><br><code>AfterRenderingTransparents</code></td><td>Steps open water, basin, dye and spill surfaces, then simulates whitewater. Draws whitewater after transparents.</td></tr>
+    <tr><td><b>Water Interaction</b></td><td>Water Interaction</td><td><code>BeforeRenderingPrePasses</code><br><code>BeforeRenderingOpaques</code></td><td>Updates wetness, draws the hull exclusion mask and hands scene data to Core.</td></tr>
+    <tr><td><b>Underwater and Lens FX</b> (Water Interaction passes)</td><td>Water Interaction</td><td><code>AfterRenderingTransparents</code><br><code>BeforeRenderingPostProcessing</code></td><td><code>HydraKitUnderwaterRenderPass</code> draws the underwater effect. <code>HydraKitLensDropletsRenderPass</code> draws wet-lens distortion.</td></tr>
+    <tr><td><b>Pour &amp; Fill Spill Puddles</b></td><td>Pour &amp; Fill</td><td><code>AfterRenderingOpaques</code></td><td>Tier 1 projected puddles on any opaque surface.</td></tr>
+  </table>
+  </div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 960 250" role="img" aria-label="One URP frame: simulation passes before pre-passes, hull mask before opaques, puddles after opaques, whitewater after transparents.">
+      <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+        <line x1="30" y1="44" x2="930" y2="44" stroke="#334155" stroke-width="2"/>
+        <circle cx="120" cy="44" r="7" fill="#2DD4BF"/>
+        <circle cx="360" cy="44" r="7" fill="#2DD4BF"/>
+        <circle cx="600" cy="44" r="7" fill="#F59E0B"/>
+        <circle cx="840" cy="44" r="7" fill="#2DD4BF"/>
+        <text x="120" y="24" text-anchor="middle" fill="#94A3B8" font-size="12.5">BeforeRenderingPrePasses</text>
+        <text x="360" y="24" text-anchor="middle" fill="#94A3B8" font-size="12.5">BeforeRenderingOpaques</text>
+        <text x="600" y="24" text-anchor="middle" fill="#94A3B8" font-size="12.5">AfterRenderingOpaques</text>
+        <text x="840" y="24" text-anchor="middle" fill="#94A3B8" font-size="12.5">AfterRenderingTransparents</text>
+
+        <rect x="20" y="66" width="200" height="50" rx="9" fill="#0C1F22" stroke="#2DD4BF"/>
+        <text x="120" y="88" text-anchor="middle" fill="#E5E9F0" font-size="13" font-weight="700">ShallowWaterCorePass</text>
+        <text x="120" y="106" text-anchor="middle" fill="#94A3B8" font-size="11.5">water · basin · dye · spills</text>
+        <rect x="20" y="124" width="200" height="50" rx="9" fill="#0C1F22" stroke="#2DD4BF"/>
+        <text x="120" y="146" text-anchor="middle" fill="#E5E9F0" font-size="13" font-weight="700">WhitewaterCoreSimPass</text>
+        <text x="120" y="164" text-anchor="middle" fill="#94A3B8" font-size="11.5">49,152 particles</text>
+        <rect x="20" y="182" width="200" height="50" rx="9" fill="#111827" stroke="#64748B"/>
+        <text x="120" y="204" text-anchor="middle" fill="#E5E9F0" font-size="13" font-weight="700">WetnessUpdatePass</text>
+        <text x="120" y="222" text-anchor="middle" fill="#94A3B8" font-size="11.5">Water Interaction</text>
+
+        <rect x="260" y="66" width="200" height="50" rx="9" fill="#111827" stroke="#64748B"/>
+        <text x="360" y="88" text-anchor="middle" fill="#E5E9F0" font-size="13" font-weight="700">HullExclusionMaskPass</text>
+        <text x="360" y="106" text-anchor="middle" fill="#94A3B8" font-size="11.5">dry boat interiors</text>
+
+        <rect x="500" y="66" width="200" height="50" rx="9" fill="#221A0B" stroke="#F59E0B"/>
+        <text x="600" y="88" text-anchor="middle" fill="#E5E9F0" font-size="13" font-weight="700">Spill Puddles (Tier 1)</text>
+        <text x="600" y="106" text-anchor="middle" fill="#94A3B8" font-size="11.5">Pour &amp; Fill</text>
+
+        <rect x="740" y="66" width="200" height="50" rx="9" fill="#0C1F22" stroke="#2DD4BF"/>
+        <text x="840" y="88" text-anchor="middle" fill="#E5E9F0" font-size="13" font-weight="700">WhitewaterCoreRenderPass</text>
+        <text x="840" y="106" text-anchor="middle" fill="#94A3B8" font-size="11.5">foam · spray · bubbles</text>
+      </g>
+    </svg>
+  </div>
+  <div class="note">The simulation runs in Play mode only. In Edit mode, Fluid Core publishes "no data" to shaders, so water is calm and clear while you build the scene.</div>
+  <h3>Underwater, lens droplets and rain</h3>
+  <p>The <b>Split Waterline</b> follows the water at the camera's near plane. Scene depth drives absorption fog and caustics below the surface. A Snell window shows light transmitted through the surface when looking upward. The camera effects use native <code>AddRasterRenderPass</code> passes for base Game cameras in Play mode.</p>
+  <p>Leaving the water wets the camera lens automatically. Droplets move and dry over time. Use <b>Add Rain Ripples</b> to send rain impacts to Fluid Core. Enable <b>Auto Feed Lens Droplets</b> on <code>RainRippleEmitter</code> to wet the assigned camera or the main camera.</p>
+</section>
+
+<section id="tabletop">
+  <h2>Tabletop Liquids</h2>
+  <p class="sub">Spills that flow, pool and drip off edges, and streams that change shape with the rim and the liquid.</p>
+  <div class="grid2">
+    <figure>
+      <img loading="lazy" decoding="async" src="images/02_swe_table_spill_and_sheet_pour.png" width="1280" height="720" alt="A brass bowl pours a wide violet sheet onto a table, where it spreads around a bottle and coasters next to an amber puddle.">
+      <figcaption>Tier 2 spill surface with a wide-rim 2D sheet pour.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" decoding="async" src="images/02b_honey_viscous_closeup.png" width="1280" height="720" alt="A thin honey stream coils on top of a raised, glossy honey dome on a wooden table.">
+      <figcaption>A honey stream coils onto a raised dome.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Tier 2 spill surface (GPU shallow water)</h3>
+  <p>Add <b>Spill Surface</b> at the table's top plane, with local XZ covering the wettable area. Put it on the collider object or on one of its parents. Set the surface size and, if you like, an overlay renderer. The liquid is simulated on the GPU and shown on a 98 × 64 subdivided mesh, so it has real height. Pour Emitter and container overflow send their contact into the surface when it accepts the inflow. Other solid contacts use Tier 1 projected puddles.</p>
+  <ul>
+    <li><b>Spill Surface Obstacle</b> on props (bottles, coasters, stands) keeps liquid flowing around them. You can also assign obstacle layers.</li>
+    <li><b>Edge drips</b> use a 64-bin non-blocking GPU readback (<code>AsyncGPUReadback</code>) on supported devices. Drips take their colour and glow from the most recent inflow.</li>
+    <li>Up to <b>4</b> Tier 2 surfaces are active at the same time.</li>
+  </ul>
+
+  <h3>Wide-rim 2D sheet pour</h3>
+  <p>Set a Spout Rim's stream mode to <b>Auto</b>, <b>Tube1D</b> or <b>Sheet2D</b>. In <b>Auto</b>, a circular rim wider than the threshold pours a sheet. A sheet follows the arc of the rim and narrows as it falls, like a real sheet pulled in by surface tension.</p>
+
+  <h3>3D viscous dome and coiling</h3>
+  <p>Thick liquids such as honey build a raised, glossy dome. Their stream is a 24-node chain that buckles and stacks into coils where it lands. Thin liquids such as water and wine stay flat and fast.</p>
+  <h3>Real-time mixing and density bands</h3>
+  <p>On a Liquid Container, <b>Blended</b> mixes multiple liquids as they arrive. <b>DensityLayered</b> orders liquids by density and displays up to three bands. It uses Beer–Lambert transmission through the layers and smooths their boundaries as the contents slosh. Set <b>Layer Diffusion Amount</b> for the resting softness and <b>Layer Diffusion Rate</b> for its response to motion.</p>
+  <p>To match a mix, create a <code>LiquidRecipeDefinition</code>, assign ingredient profiles or IDs, and set target ratios that add up to 1. Assign it to a <code>LiquidRecipeMatcher</code>. Its <code>OnRecipeMatched</code> event fires when the contents enter the recipe's tolerance, and can fire again after the mixture changes and returns to that range.</p>
+  <h3>Exterior drips and condensation</h3>
+  <p>Use <b>Add Exterior Drips to Selected Container</b> for <code>VesselExteriorDripController</code>. Assign a dedicated overlay renderer with the vessel's outer mesh and the supplied VesselExteriorDrip material. Pours and overflows can leave streaks that move according to viscosity and dry over time. Set <b>Initial Condensation</b> for fine surface droplets.</p>
+</section>
+
+<section id="bridge">
+  <h2>World ↔ Container Bridge</h2>
+  <p class="sub">Three components move liquid between the sea and your containers, in both directions.</p>
+  <div class="grid2">
+    <figure>
+      <img loading="lazy" decoding="async" src="images/01_scoop_from_world_water.png" width="1280" height="720" alt="A flask on a pole dips into the harbour and fills with teal water, while a second flask pours violet dye into the sea.">
+      <figcaption>Scoop from world water, and violet dye poured back into the sea.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" decoding="async" src="images/03_floating_vessel_fill_and_sink.png" width="1280" height="720" alt="A flask pours blue liquid into a wooden bucket floating in the harbour, with white foam around it.">
+      <figcaption>A floating bucket fills, heels over and sinks.</figcaption>
+    </figure>
+  </div>
+  <div class="table-scroll table-scroll--wide" tabindex="0" role="region" aria-label="Component table">
+  <table>
+    <tr><th>Component</th><th>Direction</th><th>What it does</th><th>Main settings</th></tr>
+    <tr><td><b>WorldWaterScooper</b></td><td class="nowrap">World → Container</td><td>Fills a Liquid Container when its rim dips under the water. The inflow follows how deep the rim is. Adds ripples to the water and lets air bubbles escape. It respects Water Exclusion Volumes.</td><td>Rim sample count (8), scoop flow coefficient, max scoop ml/s (650), world water profile</td></tr>
+    <tr><td><b>StreamToWaterImpact</b></td><td class="nowrap">Container → World</td><td>Lets any active Pour Emitter hit the live Gerstner surface. Impacts add ripples and flow, underwater bubbles and a drifting dye plume. Raises <code>OnStreamWaterImpact</code>. Add it once per scene.</td><td>—</td></tr>
+    <tr><td><b>BuoyantLiquidContainer</b></td><td>Both</td><td>Floats a container with a fixed displacement taken from its dry mass. The liquid's mass and sloshing shift the centre of mass. Waves wash over the rim, and the container sinks once it holds too much.</td><td>Dry mass, dry target submersion (0.28), hull displacement override, freeboard margin</td></tr>
+  </table>
+  </div>
+  <div class="note teal">For a floating container, set the Rigidbody's dry mass before entering Play mode. The Bridge uses that mass and the dry target submersion to compute a fixed displacement volume. If you know the vessel's displacement, set the hull displacement override. To change when waves start spilling over the rim, adjust <b>Freeboard Margin</b>.</div>
+</section>
+
+<section id="hero">
+  <h2>Hero Demo Scene</h2>
+  <p class="sub"><code>Assets/HydraKitFluid/Samples/HeroDemo/Scenes/00_HydraKit_UnifiedHero.unity</code>. Three stations repeat forever at their own pace while the camera tours them.</p>
+  <div class="table-scroll table-scroll--wide" tabindex="0" role="region" aria-label="Key table">
+  <table>
+    <tr><th>Key</th><th>Station</th><th>What you see</th></tr>
+    <tr><td><kbd>1</kbd></td><td>Scoop</td><td>One flask scoops harbour water. Another pours violet dye that drifts with the current.</td></tr>
+    <tr><td><kbd>2</kbd></td><td>Table</td><td>A wide sheet pour and a honey jar spill over a table with obstacles and edge drips.</td></tr>
+    <tr><td><kbd>3</kbd></td><td>Bucket</td><td>A floating bucket is filled until it heels over and sinks.</td></tr>
+    <tr><td><kbd>4</kbd></td><td>Overview</td><td>The whole harbour, with the boat sailing past the dock.</td></tr>
+    <tr><td><kbd>T</kbd> / <kbd>R</kbd></td><td>—</td><td>Toggle the camera tour / restart all stations.</td></tr>
+  </table>
+  </div>
+  <p>Use <b>Open Unified Hero Scene</b> in the Welcome window to reopen the installed demo.</p>
+</section>
+
+<section id="performance">
+  <h2>Performance</h2>
+  <p class="sub">Measured on Apple M2 Max (Metal) with Unity 6000.3.30f1 and URP 17.3. These benchmarks measure CPU time per tick. The water rows come from the full-feature development run. The Bridge and Pour &amp; Fill rows show earlier reference measurements on the same hardware and Unity version.</p>
+  <div class="table-scroll table-scroll--wide" tabindex="0" role="region" aria-label="Benchmark table">
+  <table>
+    <tr><th>Benchmark</th><th>Workload</th><th class="num">CPU p50</th><th class="num">CPU p95</th><th class="num">CPU p99</th><th class="num">Steady-state GC</th></tr>
+    <tr><td>Fluid Bridge</td><td>Scoop + stream-to-water impact + wave overtopping, 600 ticks</td><td class="num">—</td><td class="num">0.048 ms</td><td class="num">—</td><td class="num good">0 B</td></tr>
+    <tr><td>Pour &amp; Fill</td><td>16 containers + 8 water/honey streams at once + puddles, 600 ticks</td><td class="num">0.712 ms</td><td class="num">0.750 ms</td><td class="num">0.769 ms</td><td class="num good">0 B</td></tr>
+    <tr><td>Water Interaction · Flat</td><td>64 bodies × 16 pontoons at 50 Hz, 512 ticks</td><td class="num">—</td><td class="num">0.238 ms</td><td class="num">—</td><td class="num good">0 B</td></tr>
+    <tr><td>Water Interaction · Moderate</td><td>Same, 8-wave Gerstner spectrum</td><td class="num">—</td><td class="num">0.254 ms</td><td class="num">—</td><td class="num good">0 B</td></tr>
+    <tr><td>Water Interaction · Storm</td><td>Same, 4-wave Gerstner storm</td><td class="num">—</td><td class="num">0.257 ms</td><td class="num">—</td><td class="num good">0 B</td></tr>
+  </table>
+  </div>
+  <p>The benchmark targets are CPU p95 ≤ 1.0 ms per tick and 0 B of steady-state managed GC. Development validation covers 130+ automated EditMode and PlayMode tests across the four modules. GPU cost depends on the scene, active cameras and simulation settings.</p>
+</section>
+
+<section id="diagnostics">
+  <h2>Diagnostics &amp; Troubleshooting</h2>
+  <p class="sub">Start with <span class="path">Tools › HydraKit Fluid › Diagnostics &amp; Report</span>. Click <b>Refresh</b>, then <b>Copy Report</b>.</p>
+  <div class="table-scroll table-scroll--wide" tabindex="0" role="region" aria-label="Symptom table">
+  <table>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Water never ripples, no foam or dye in Play mode</td><td>HydraKit Fluid Core is missing or disabled on the renderer that the camera uses.</td><td>Run <b>Apply URP Setup</b> in the Setup Wizard, then check the renderer feature status in Diagnostics. Check every quality level's URP asset.</td></tr>
+    <tr><td>Water is calm in Edit mode</td><td>The simulation runs in Play mode.</td><td>Press Play.</td></tr>
+    <tr><td>Fluid Core does nothing on one device</td><td>The GPU has no compute shader support.</td><td>Diagnostics shows the graphics API in use. Without compute shaders the water stays calm and the rest of the scene still renders.</td></tr>
+    <tr><td>Pink materials</td><td>The project is not using URP, or no URP asset is assigned for the current quality level.</td><td>Assign a URP asset in <i>Project Settings › Graphics</i> and <i>Quality</i>.</td></tr>
+    <tr><td>A stream passes through the sea without splashing</td><td>The scene has no <b>StreamToWaterImpact</b>.</td><td>Setup Wizard › <b>Add Stream-to-Water Impact</b> (once per scene).</td></tr>
+    <tr><td>A container dips under water but never fills</td><td>It has no <b>WorldWaterScooper</b>, or its rim faces down too far.</td><td>Select it and click <b>Add Scoop to Selected Container</b>. Its Spout Rim must not face downward.</td></tr>
+    <tr><td>Spills appear as flat decals, not on the table surface</td><td>The contact did not reach a Spill Surface, or 4 surfaces are already active.</td><td>Place the Spill Surface at the table's top plane, on the collider object or a parent of it, and cover the wet area with its size.</td></tr>
+    <tr><td>A floating container sinks at once or never sinks</td><td>Its dry mass or displacement does not match the vessel.</td><td>Set the Rigidbody's dry mass before Play, or set the hull displacement override. Adjust Freeboard Margin.</td></tr>
+    <tr><td>Hero demo keys do nothing</td><td>Neither input backend is active.</td><td>In <i>Project Settings › Player › Active Input Handling</i>, enable the Input System package, the Input Manager, or Both.</td></tr>
+  </table>
+  </div>
+</section>
+
+      <section id="support">
+        <h2>Support</h2>
+  <p>Open <span class="path">Tools › HydraKit Fluid › Diagnostics &amp; Report</span> and click <b>Copy Report</b>. Send the report and the steps to reproduce the issue.</p>
+  <p>Asset Store list price USD 49.00 ($49.00). Launch price USD 34.30 ($34.30) for two weeks, a 30% discount. Watch the <a href="https://www.youtube.com/watch?v=KgGkIupixV4" target="_blank" rel="noopener noreferrer">1-Minute Setup Guide video</a> and <a href="https://www.youtube.com/watch?v=hgkw4gMRPq8" target="_blank" rel="noopener noreferrer">Fluid Suite Showcase</a> on YouTube.</p>
+        <div class="support-links">
+          <a href="mailto:yurudev.unity@gmail.com">yurudev.unity@gmail.com</a>
+          <a href="https://x.com/yurudev_">@yurudev_ on X</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="site-bar">
+    <span>HydraKit Fluid 1.0.0 · © YuruDev</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
