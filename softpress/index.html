@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftPress v1.0.0 | GPU Soft-Tissue &amp; Contact Indentation for Unity URP</title>
+<meta name="description" content="Documentation for SoftPress by YuruDev: 3D GPU soft-tissue physics for Unity 6000.3 LTS and URP RenderGraph. Quick start, API, shaders and benchmarks.">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yurudev-unity.github.io/softpress/">
+<style>
+:root{
+  --bg:#13171c;--panel:#1a2027;--raised:#212932;--line:#313b46;
+  --text:#e7ebef;--muted:#a3afbb;--terra:#e58a6c;--terra-deep:#b9593c;--emerald:#4fd1a0;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans)}
+a{color:var(--terra);text-underline-offset:3px}
+a:hover{color:#f3ad95}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;z-index:20;background:var(--panel);padding:8px 14px}
+
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:28px;height:58px}
+.brand{font-weight:700;color:var(--text);text-decoration:none;flex:none}
+.bar nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:14.5px;white-space:nowrap;padding:6px 0}
+.bar nav a:hover{color:var(--text)}
+
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+h1{font-size:clamp(2.3rem,5.4vw,3.7rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
+h1 span{color:var(--terra);font-weight:500}
+.lead{font-size:1.16rem;color:var(--muted);margin:0 0 26px;max-width:54ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 10px}
+.badges li{font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 10px}
+.badges .metric{color:var(--emerald)}
+.fine{font-size:14px;color:var(--muted);margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:7px;font-weight:650;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+.btn:hover{color:var(--text);border-color:var(--muted)}
+.btn.main{background:var(--terra);border-color:var(--terra);color:#1b110d}
+.btn.main:hover{background:#f0a186;color:#1b110d}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:1.17rem;line-height:1.35;margin:40px 0 10px}
+p{max-width:72ch;margin:0 0 16px}
+.intro{color:var(--muted);margin-bottom:30px}
+ul.plain,ol.plain{padding-left:20px;max-width:72ch}
+ul.plain li,ol.plain li{margin-bottom:7px}
+
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.steps li{counter-increment:s;padding-left:50px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--terra-deep);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps h3{margin:2px 0 6px}
+.steps p{color:var(--muted);margin:0 0 8px}
+
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.uses article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.uses h3{margin:0 0 6px;font-size:1.05rem}
+.uses p{color:var(--muted);margin:0 0 10px}
+.after{margin-top:22px}
+.uses .try{font-size:14.5px;color:var(--text);margin:0}
+
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 16px;border-bottom:1px solid var(--line)}
+thead th{background:var(--raised);font-size:14px;color:var(--muted);font-weight:600}
+tbody tr:last-child>*{border-bottom:0}
+tbody th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{color:var(--emerald)}
+td.n.dim{color:var(--muted)}
+.sub{display:block;font-weight:400;color:var(--muted);font-size:14px}
+
+code{font:.89em var(--mono);background:var(--raised);padding:.13em .38em;border-radius:4px;overflow-wrap:anywhere}
+.code{position:relative;margin:0 0 20px}
+pre{margin:0;background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:18px 20px;overflow-x:auto;font:13.5px/1.6 var(--mono);tab-size:4}
+pre code{font:inherit;background:none;padding:0;overflow-wrap:normal}
+.copy{position:absolute;top:10px;right:10px;font:600 13px var(--sans);color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+.copy:hover{border-color:var(--muted)}
+.path{color:var(--emerald);font-weight:600;font-size:15px}
+
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 20px;max-width:none}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 4px;font-weight:600}
+details>div{padding:0 4px 10px 22px;color:var(--muted)}
+details code{color:var(--text)}
+footer{padding:36px 0 48px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+
+@media(max-width:820px){
+  .hero{padding:44px 0}
+  .hero .wrap,.steps,.uses{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:36px}
+  section{padding:48px 0}
+  .code pre{padding-top:52px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">SoftPress</a>
+    <nav aria-label="Sections">
+      <a href="#quickstart">Quick Start</a>
+      <a href="#features">Features</a>
+      <a href="#shaders">Shaders</a>
+      <a href="#custom">Custom shaders</a>
+      <a href="#tools">Tools</a>
+      <a href="#performance">Benchmarks</a>
+      <a href="#api">API</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>SoftPress <span>v1.0.0</span></h1>
+      <p class="lead">3D soft-tissue physics on the GPU for Unity URP. Press, drag, pinch and squash skin, leather, foam and jelly. Works on skinned and static meshes without changing the source mesh.</p>
+      <ul class="badges">
+        <li>Unity 6000.3 LTS</li>
+        <li>URP 17.3+ RenderGraph</li>
+        <li class="metric">0 B steady-state GC</li>
+        <li class="metric">CPU p95 0.045 ms</li>
+      </ul>
+      <p class="fine">CPU time for one body at 16 substeps in the skin demo, on Apple M2 Max with Metal. <a href="#performance">All benchmarks</a></p>
+      <div class="actions">
+        <a class="btn main" href="#quickstart">Start in 5 minutes</a>
+        <a class="btn" href="#api">API reference</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 560 340" role="img" aria-label="Cross-section of a soft block filled with a triangular cage. A sphere presses into the top and drags it to the right, and the surface bulges on both sides.">
+        <path d="M40.1 160.0 L44.1 160.0 L48.1 160.0 L52.1 160.0 L56.1 160.0 L60.2 160.0 L64.2 160.0 L68.2 160.0 L72.3 160.0 L76.3 160.0 L80.4 160.0 L84.5 160.0 L88.6 160.0 L92.7 160.0 L96.8 160.0 L100.9 160.0 L105.1 160.0 L109.2 159.9 L113.4 159.9 L117.6 159.8 L121.9 159.7 L126.1 159.5 L130.4 159.3 L134.7 158.9 L139.1 158.5 L143.5 157.9 L147.9 157.2 L152.4 156.4 L156.9 155.4 L161.4 154.3 L166.0 153.2 L170.6 152.2 L175.2 151.2 L179.9 150.4 L184.6 149.8 L189.4 149.5 L194.2 149.7 L199.0 150.2 L203.8 151.2 L208.7 152.6 L213.5 154.4 L218.4 156.6 L223.2 159.2 L228.1 162.1 L233.0 165.3 L237.8 168.7 L242.6 172.4 L247.4 176.3 L252.1 180.3 L256.8 184.5 L261.4 188.7 L266.0 192.9 L270.5 196.8 L275.0 200.5 L279.3 203.7 L283.6 206.3 L287.8 208.3 L292.0 209.6 L296.0 210.0 L300.0 209.6 L303.8 208.3 L307.6 206.4 L311.3 203.7 L315.0 200.5 L318.5 196.9 L322.0 192.9 L325.4 188.8 L328.8 184.5 L332.1 180.3 L335.4 176.1 L338.6 172.1 L341.8 168.1 L345.0 164.4 L348.1 160.8 L351.2 157.5 L354.4 154.4 L357.5 151.8 L360.7 149.5 L363.8 147.7 L367.0 146.5 L370.2 145.9 L373.4 145.9 L376.6 146.3 L379.9 147.3 L383.2 148.5 L386.6 150.0 L390.0 151.5 L393.4 153.1 L396.9 154.5 L400.4 155.8 L403.9 156.9 L407.5 157.7 L411.1 158.4 L414.7 158.9 L418.4 159.3 L422.1 159.6 L425.9 159.7 L429.6 159.8 L433.4 159.9 L437.2 159.9 L441.1 160.0 L444.9 160.0 L448.8 160.0 L452.7 160.0 L456.6 160.0 L460.5 160.0 L464.4 160.0 L468.3 160.0 L472.3 160.0 L476.2 160.0 L480.2 160.0 L484.2 160.0 L488.1 160.0 L492.1 160.0 L496.1 160.0 L500.1 160.0 L504.1 160.0 L508.1 160.0 L512.0 160.0 L516.0 160.0 L520.0 160.0 L521.9 170.0 L523.7 180.0 L525.3 190.0 L526.6 200.0 L527.6 210.0 L528.2 220.0 L528.4 230.0 L528.2 240.0 L527.6 250.0 L526.6 260.0 L525.2 270.0 L523.6 280.0 L521.9 290.0 L520.0 300.0 L40.0 300.0 L38.1 290.0 L36.4 280.0 L34.8 270.0 L33.4 260.0 L32.4 250.0 L31.8 240.0 L31.6 230.0 L31.8 220.0 L32.5 210.0 L33.5 200.0 L34.8 190.0 L36.4 180.0 L38.2 170.0Z" fill="#5b3429"/>
+        <path d="M34.1 195.0 L46.4 195.0 L58.8 195.0 L71.1 195.0 L83.6 195.0 L96.0 195.0 L108.6 195.0 L121.3 194.8 L134.2 194.3 L147.3 193.0 L160.6 191.0 L174.1 188.5 L187.8 187.1 L201.7 188.1 L215.7 191.8 L229.7 197.7 L243.6 205.4 L257.3 214.0 L270.7 222.2 L283.6 228.0 L296.0 229.2 L307.9 225.6 L319.4 218.3 L330.4 209.6 L341.2 201.0 L351.8 193.3 L362.4 187.3 L373.0 184.5 L383.8 185.2 L394.8 188.3 L406.0 191.6 L417.4 193.7 L429.0 194.6 L440.8 194.9 L452.8 195.0 L464.8 195.0 L477.0 195.0 L489.2 195.0 L501.4 195.0 L513.7 195.0 L526.0 195.0 M31.6 230.0 L44.0 230.0 L56.5 230.0 L68.9 230.0 L81.4 230.0 L93.9 230.0 L106.5 230.0 L119.1 229.9 L131.8 229.7 L144.6 229.1 L157.5 227.9 L170.6 226.3 L183.8 225.0 L197.1 224.8 L210.4 226.5 L223.8 229.7 L237.2 234.0 L250.5 239.0 L263.6 244.1 L276.5 248.3 L289.1 250.3 L301.4 249.3 L313.5 245.7 L325.3 240.7 L336.9 235.5 L348.4 230.5 L359.8 226.2 L371.3 223.4 L382.8 223.0 L394.4 224.6 L406.1 226.9 L418.0 228.7 L430.0 229.6 L442.1 229.9 L454.3 230.0 L466.6 230.0 L478.9 230.0 L491.2 230.0 L503.6 230.0 L516.0 230.0 L528.4 230.0 M34.1 265.0 L46.4 265.0 L58.7 265.0 L71.0 265.0 L83.3 265.0 L95.6 265.0 L108.0 265.0 L120.3 265.0 L132.7 264.9 L145.1 264.7 L157.6 264.2 L170.1 263.5 L182.7 262.7 L195.3 262.3 L207.9 262.7 L220.6 263.9 L233.3 265.6 L245.9 267.7 L258.5 269.9 L271.0 271.8 L283.4 273.0 L295.7 273.1 L307.9 272.1 L320.0 270.2 L332.0 268.0 L344.0 265.8 L355.9 263.7 L367.9 262.1 L379.8 261.4 L391.8 261.9 L403.8 263.0 L415.9 264.0 L428.0 264.6 L440.2 264.9 L452.4 265.0 L464.6 265.0 L476.8 265.0 L489.1 265.0 L501.4 265.0 L513.7 265.0 L525.9 265.0 M40.0 300.0 L52.0 300.0 L64.0 300.0 L76.0 300.0 L88.0 300.0 L100.0 300.0 L112.0 300.0 L124.0 300.0 L136.0 300.0 L148.0 300.0 L160.0 300.0 L172.0 300.0 L184.0 300.0 L196.0 300.0 L208.0 300.0 L220.0 300.0 L232.0 300.0 L244.0 300.0 L256.0 300.0 L268.0 300.0 L280.0 300.0 L292.0 300.0 L304.0 300.0 L316.0 300.0 L328.0 300.0 L340.0 300.0 L352.0 300.0 L364.0 300.0 L376.0 300.0 L388.0 300.0 L400.0 300.0 L412.0 300.0 L424.0 300.0 L436.0 300.0 L448.0 300.0 L460.0 300.0 L472.0 300.0 L484.0 300.0 L496.0 300.0 L508.0 300.0 L520.0 300.0 M40.1 160.0 L36.4 180.0 L33.5 200.0 L31.8 220.0 L31.8 240.0 L33.4 260.0 L36.4 280.0 L40.0 300.0 M74.6 160.0 L71.4 180.0 L68.8 200.0 L67.4 220.0 L67.3 240.0 L68.7 260.0 L71.2 280.0 L74.3 300.0 M109.8 159.9 L106.9 180.0 L104.5 200.0 L103.1 220.0 L103.0 240.0 L104.0 260.0 L106.0 280.0 L108.6 300.0 M146.6 157.4 L143.6 178.2 L141.1 198.8 L139.5 219.2 L139.0 239.6 L139.5 259.8 L140.9 279.9 L142.9 300.0 M186.0 149.7 L182.3 171.4 L179.2 193.2 L177.0 214.9 L175.7 236.4 L175.4 257.8 L176.0 279.0 L177.1 300.0 M227.4 161.6 L222.8 179.4 L218.8 198.0 L215.5 217.3 L213.2 237.3 L211.8 257.8 L211.2 278.7 L211.4 300.0 M267.9 194.6 L262.8 205.9 L258.2 218.5 L254.1 232.3 L250.8 247.4 L248.2 263.7 L246.5 281.2 L245.7 300.0 M303.8 208.3 L299.3 220.3 L295.0 232.2 L291.0 244.1 L287.3 256.5 L284.1 269.6 L281.6 283.8 L280.0 300.0 M334.0 177.9 L331.1 197.0 L328.1 215.4 L325.1 232.9 L322.1 249.9 L319.0 266.4 L316.3 282.8 L314.3 300.0 M361.1 149.2 L360.2 171.9 L359.0 194.4 L357.5 216.4 L355.5 238.0 L353.2 259.1 L350.7 279.7 L348.6 300.0 M389.0 151.1 L389.7 171.4 L390.1 192.1 L389.8 213.1 L388.8 234.4 L387.1 256.1 L385.0 278.0 L382.9 300.0 M419.5 159.4 L421.3 179.3 L422.6 199.2 L423.2 219.1 L422.8 239.2 L421.5 259.3 L419.5 279.6 L417.1 300.0 M452.1 160.0 L454.6 180.0 L456.6 200.0 L457.7 220.0 L457.6 240.0 L456.3 260.0 L454.1 280.0 L451.4 300.0 M485.9 160.0 L489.0 180.0 L491.5 200.0 L492.8 220.0 L492.8 240.0 L491.4 260.0 L488.9 280.0 L485.7 300.0 M520.0 160.0 L523.7 180.0 L526.6 200.0 L528.2 220.0 L528.2 240.0 L526.6 260.0 L523.6 280.0 L520.0 300.0 M74.6 160.0 L34.1 195.0 M34.1 195.0 L67.2 230.0 M67.2 230.0 L34.1 265.0 M34.1 265.0 L74.3 300.0 M74.6 160.0 L105.0 195.0 M105.0 195.0 L67.2 230.0 M67.2 230.0 L104.4 265.0 M104.4 265.0 L74.3 300.0 M146.6 157.4 L105.0 195.0 M105.0 195.0 L139.1 229.4 M139.1 229.4 L104.4 265.0 M104.4 265.0 L142.9 300.0 M146.6 157.4 L179.9 187.7 M179.9 187.7 L139.1 229.4 M139.1 229.4 L175.5 263.2 M175.5 263.2 L142.9 300.0 M227.4 161.6 L179.9 187.7 M179.9 187.7 L214.3 227.2 M214.3 227.2 L175.5 263.2 M175.5 263.2 L211.4 300.0 M227.4 161.6 L259.3 215.2 M259.3 215.2 L214.3 227.2 M214.3 227.2 L247.7 268.0 M247.7 268.0 L211.4 300.0 M303.8 208.3 L259.3 215.2 M259.3 215.2 L289.1 250.3 M289.1 250.3 L247.7 268.0 M247.7 268.0 L280.0 300.0 M303.8 208.3 L328.9 210.9 M328.9 210.9 L289.1 250.3 M289.1 250.3 L318.3 270.5 M318.3 270.5 L280.0 300.0 M361.1 149.2 L328.9 210.9 M328.9 210.9 L356.5 227.3 M356.5 227.3 L318.3 270.5 M318.3 270.5 L348.6 300.0 M361.1 149.2 L390.0 186.9 M390.0 186.9 L356.5 227.3 M356.5 227.3 L386.6 261.5 M386.6 261.5 L348.6 300.0 M419.5 159.4 L390.0 186.9 M390.0 186.9 L423.1 229.1 M423.1 229.1 L386.6 261.5 M386.6 261.5 L417.1 300.0 M419.5 159.4 L456.2 195.0 M456.2 195.0 L423.1 229.1 M423.1 229.1 L455.8 265.0 M455.8 265.0 L417.1 300.0 M485.9 160.0 L456.2 195.0 M456.2 195.0 L493.0 230.0 M493.0 230.0 L455.8 265.0 M455.8 265.0 L485.7 300.0 M485.9 160.0 L526.0 195.0 M526.0 195.0 L493.0 230.0 M493.0 230.0 L525.9 265.0 M525.9 265.0 L485.7 300.0" fill="none" stroke="#c98a74" stroke-opacity=".45" stroke-width="1"/>
+        <path d="M40.1 160.0 L44.1 160.0 L48.1 160.0 L52.1 160.0 L56.1 160.0 L60.2 160.0 L64.2 160.0 L68.2 160.0 L72.3 160.0 L76.3 160.0 L80.4 160.0 L84.5 160.0 L88.6 160.0 L92.7 160.0 L96.8 160.0 L100.9 160.0 L105.1 160.0 L109.2 159.9 L113.4 159.9 L117.6 159.8 L121.9 159.7 L126.1 159.5 L130.4 159.3 L134.7 158.9 L139.1 158.5 L143.5 157.9 L147.9 157.2 L152.4 156.4 L156.9 155.4 L161.4 154.3 L166.0 153.2 L170.6 152.2 L175.2 151.2 L179.9 150.4 L184.6 149.8 L189.4 149.5 L194.2 149.7 L199.0 150.2 L203.8 151.2 L208.7 152.6 L213.5 154.4 L218.4 156.6 L223.2 159.2 L228.1 162.1 L233.0 165.3 L237.8 168.7 L242.6 172.4 L247.4 176.3 L252.1 180.3 L256.8 184.5 L261.4 188.7 L266.0 192.9 L270.5 196.8 L275.0 200.5 L279.3 203.7 L283.6 206.3 L287.8 208.3 L292.0 209.6 L296.0 210.0 L300.0 209.6 L303.8 208.3 L307.6 206.4 L311.3 203.7 L315.0 200.5 L318.5 196.9 L322.0 192.9 L325.4 188.8 L328.8 184.5 L332.1 180.3 L335.4 176.1 L338.6 172.1 L341.8 168.1 L345.0 164.4 L348.1 160.8 L351.2 157.5 L354.4 154.4 L357.5 151.8 L360.7 149.5 L363.8 147.7 L367.0 146.5 L370.2 145.9 L373.4 145.9 L376.6 146.3 L379.9 147.3 L383.2 148.5 L386.6 150.0 L390.0 151.5 L393.4 153.1 L396.9 154.5 L400.4 155.8 L403.9 156.9 L407.5 157.7 L411.1 158.4 L414.7 158.9 L418.4 159.3 L422.1 159.6 L425.9 159.7 L429.6 159.8 L433.4 159.9 L437.2 159.9 L441.1 160.0 L444.9 160.0 L448.8 160.0 L452.7 160.0 L456.6 160.0 L460.5 160.0 L464.4 160.0 L468.3 160.0 L472.3 160.0 L476.2 160.0 L480.2 160.0 L484.2 160.0 L488.1 160.0 L492.1 160.0 L496.1 160.0 L500.1 160.0 L504.1 160.0 L508.1 160.0 L512.0 160.0 L516.0 160.0 L520.0 160.0" fill="none" stroke="#e58a6c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M40 160H520" stroke="#a3afbb" stroke-width="1.5" stroke-dasharray="5 6"/>
+        <path d="M30 301H530" stroke="#a3afbb" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="296.0" cy="160.0" r="50" fill="#2b3540" stroke="#a3afbb" stroke-width="2"/>
+        <path d="M262.0 72H330.0m-9 -7l9 7l-9 7" fill="none" stroke="#4fd1a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#e7ebef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">
+          <text x="296.0" y="165.0">Contactor</text>
+          <text x="296.0" y="56">Drag</text>
+        </g>
+        <g fill="#a3afbb" font-family="system-ui,sans-serif" font-size="14">
+          <text x="40" y="148">Rest surface</text>
+          <text x="40" y="324">Tetrahedral cage inside the mesh</text>
+        </g>
+      </svg>
+      <figcaption>Illustration in 2D. The contactor presses down and drags right. The cage inside the mesh shears with it, and the surface follows.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2>5-minute Quick Start</h2>
+    <p class="intro">You need Unity 6000.3 LTS (<code>6000.3.30f1</code> or newer) and a URP 17.3+ project with RenderGraph Compatibility Mode off.</p>
+    <ol class="steps">
+      <li>
+        <h3>Install</h3>
+        <p>Import SoftPress from <b>Package Manager → My Assets</b>. To see it working first, open <code>V2_01_SkinPressDragBlanch</code> and press Play.</p>
+      </li>
+      <li>
+        <h3>Run the Setup Wizard</h3>
+        <p>Open <span class="path">Tools → YuruDev → SoftPress → Setup Wizard</span>. Select a mesh in your scene, pick a preset and click <b>Set Up SoftPress</b>.</p>
+        <p>The wizard adds the URP renderer feature, builds the simulation cage and adds a <code>SoftPressDeformer</code>.</p>
+      </li>
+      <li>
+        <h3>Press Play</h3>
+        <p>Move the <b>SoftPress Test Probe</b> into the mesh. The surface dents, bulges and drags along. If nothing happens, open <b>Diagnostics</b> from the same menu.</p>
+      </li>
+      <li>
+        <h3>Add your own contacts</h3>
+        <p>Add <b>YuruDev → SoftPress → Contactor</b> to anything that should press, and <b>Grabber</b> to anything that should pull. Neither needs a collider or rigidbody.</p>
+      </li>
+    </ol>
+    <h3>Demo controls</h3>
+    <ul class="plain">
+      <li><b>Left drag</b> presses and shears the surface.</li>
+      <li><b>Shift + left drag</b> or <b>middle drag</b> pinches and pulls, in the jelly scene.</li>
+      <li><b>Right drag</b> orbits the camera, and <b>H</b> hides the panel.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Features</h2>
+    <p class="intro">SoftPress fills the mesh with a cage of tetrahedra, simulates the cage in 3D, and moves every render vertex with it.</p>
+
+    <div class="uses">
+      <article>
+        <h3>Squash and bulge</h3>
+        <p>The solver resists stretch, shear and volume change. Material pushed in at one place comes out at another.</p>
+        <p class="try"><code>YoungsModulus</code>, <code>PoissonRatio</code></p>
+      </article>
+      <article>
+        <h3>Friction and drag</h3>
+        <p>Coulomb friction pulls the surface sideways with a finger or a rolling ball, so skin shears and leather bunches up.</p>
+        <p class="try"><code>Friction</code>, <code>ContactFriction</code></p>
+      </article>
+      <article>
+        <h3>Pinch, pull and jiggle</h3>
+        <p>Hold any point, pull it in any direction and let go. Elastic waves travel through the whole body.</p>
+        <p class="try"><code>SoftPressGrabber</code>, <code>UnderdampedJiggle</code></p>
+      </article>
+      <article>
+        <h3>Shape memory</h3>
+        <p>Foam and leather take on an imprint while they are held down, then rise back slowly.</p>
+        <p class="try"><code>ViscoelasticMix</code>, <code>MemoryRecoverySeconds</code></p>
+      </article>
+      <article>
+        <h3>Skinned characters &amp; Regional ROI</h3>
+        <p>The cage follows the bones with inertia. On full-body characters, enable Regional ROI to focus the cage on a single bone-anchored limb or zone with smooth boundary feathering and bone-core pinning.</p>
+        <p class="try"><code>UseRegionBounds</code>, <code>RegionAnchorBone</code>, <code>PinInteriorBoneCoreRatio</code></p>
+      </article>
+      <article>
+        <h3>Your mesh stays untouched</h3>
+        <p>Source meshes are only read. Vertices split at a UV seam share one position in the cage, so seams do not crack.</p>
+        <p class="try"><code>MeshRenderer</code>, <code>SkinnedMeshRenderer</code></p>
+      </article>
+    </div>
+
+    <h3>Five contactor shapes</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Contactor shapes">
+      <table>
+        <thead><tr><th>Shape</th><th>Good for</th><th>Main fields</th></tr></thead>
+        <tbody>
+          <tr><th><code>Sphere</code></th><td>Fingertips, balls, simple probes</td><td><code>Radius</code></td></tr>
+          <tr><th><code>Capsule</code></th><td>Fingers, arms, rods</td><td><code>Radius</code>, <code>HalfLength</code> (local Y axis)</td></tr>
+          <tr><th><code>OrientedBox</code></th><td>Books, plates, flat weights</td><td><code>HalfExtents</code></td></tr>
+          <tr><th><code>BandRing</code></th><td>Cuffs and round bands</td><td><code>Radius</code>, <code>BandThickness</code>, <code>HalfLength</code></td></tr>
+          <tr><th><code>CurveStrap</code></th><td>Belts and straps along a spline</td><td><code>CurvePoints</code>, <code>CurveSubdivisions</code>, <code>SmoothUnionBlend</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each deformer evaluates up to 32 contacts by default and 64 at most. A CurveStrap uses one contact per segment. When too many are in reach, higher <code>Priority</code> wins first, then the closest.</p>
+
+    <h3>Six presets</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Presets">
+      <table>
+        <thead><tr><th>Preset</th><th>Behavior</th><th>Response mode</th><th class="n">Stiffness</th><th class="n">Poisson ratio</th></tr></thead>
+        <tbody>
+          <tr><th><code>Skin</code></th><td>Firm skin over muscle, no bounce</td><td>CriticallyDamped</td><td class="n dim">18 kPa</td><td class="n dim">0.46</td></tr>
+          <tr><th><code>SoftFlesh</code></th><td>Deep tissue that jiggles after an impact</td><td>UnderdampedJiggle</td><td class="n dim">9 kPa</td><td class="n dim">0.47</td></tr>
+          <tr><th><code>LeatherCushion</code></th><td>Taut leather with folds and a short memory</td><td>Viscoelastic, 1.1 s</td><td class="n dim">45 kPa</td><td class="n dim">0.40</td></tr>
+          <tr><th><code>MemoryFoam</code></th><td>Keeps an imprint and rises slowly</td><td>Viscoelastic, 2.6 s</td><td class="n dim">12 kPa</td><td class="n dim">0.20</td></tr>
+          <tr><th><code>TightStrap</code></th><td>Skin under belts and bands, strong bulge</td><td>CriticallyDamped</td><td class="n dim">15 kPa</td><td class="n dim">0.48</td></tr>
+          <tr><th><code>SiliconeJelly</code></th><td>Springy, stretches and wobbles for a while</td><td>UnderdampedJiggle</td><td class="n dim">6 kPa</td><td class="n dim">0.485</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Presets are starting points at real-world scale. The times are recovery time constants, so a full return takes longer.</p>
+
+    <h3>Four demo scenes</h3>
+    <ul class="plain">
+      <li><code>V2_01_SkinPressDragBlanch</code>: a stylus presses into skin, drags it sideways and lifts. The print turns pale, flushes and recovers.</li>
+      <li><code>V2_02_LeatherCushionAndFoamDrop</code>: a steel ball drops and rolls on tufted leather, beside a bar that stamps memory foam.</li>
+      <li><code>V2_03_SiliconeJellySquishAndPull</code>: a jelly block is squashed, released, then pinched at a corner and pulled.</li>
+      <li><code>V2_04_Benchmark_MultiBody</code>: several bodies at once, for measuring on your own hardware.</li>
+    </ul>
+
+    <h3>How it works</h3>
+    <ol class="plain">
+      <li><b>Bake.</b> The mesh is filled with cells of five tetrahedra each. Every render vertex is bound to the tetrahedron around it with barycentric coordinates.</li>
+      <li><b>Simulate.</b> <code>SoftPress.XpbdSubsteps</code> solves a Stable Neo-Hookean material with XPBD (Macklin &amp; Müller 2021). Cells are split into 8 color batches that never share a node, so the GPU can solve each batch in parallel without atomics.</li>
+      <li><b>Surface.</b> <code>SoftPress.EmbedSurface</code> moves the render vertices, and <code>SoftPress.NormalsAndStrain</code> computes normals, folds and stretch for the shaders.</li>
+    </ol>
+    <p>All three are native RenderGraph compute passes. One body at 10 substeps takes about 120 dispatches per frame. Devices without compute shaders switch to a Burst C# solver automatically.</p>
+  </div>
+</section>
+
+<section id="shaders">
+  <div class="wrap">
+    <h2>Included shaders</h2>
+    <p class="intro">Four URP shaders read the simulation directly. All of them work in Forward, Forward+, Deferred and Deferred+.</p>
+    <div class="uses">
+      <article>
+        <h3>Skin PBR</h3>
+        <p>Matte skin with a real skin reflectance (F0 0.027), two layers of grain and pores, subtle mottling, pre-integrated subsurface scattering and contact AO. Wrinkles run across the compression.</p>
+        <p>Pressed skin turns pale, flushes as the blood returns, then recovers.</p>
+        <p class="try"><code>YuruDev/SoftPress/Skin PBR</code></p>
+      </article>
+      <article>
+        <h3>Leather Cushion</h3>
+        <p>Pebbled leather, or woven fabric for foam and upholstery. Folds follow the compression, and stretched leather turns glossier.</p>
+        <p class="try"><code>YuruDev/SoftPress/Leather Cushion</code></p>
+      </article>
+      <article>
+        <h3>Silicone Jelly</h3>
+        <p>Translucent and backlit, with a wet clearcoat. It glows brighter where it is stretched thin.</p>
+        <p class="try"><code>YuruDev/SoftPress/Silicone Jelly</code></p>
+      </article>
+      <article>
+        <h3>Skin Toon</h3>
+        <p>Cel-shaded skin with blanching, a crisp rim and clean contact shadows.</p>
+        <p class="try"><code>YuruDev/SoftPress/Skin Toon</code></p>
+      </article>
+    </div>
+    <p class="after">The wizard copies your base color, base map and normal map into a new material. Assign other maps by hand.</p>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap">
+    <h2>Custom shader integration</h2>
+    <p class="intro">Add SoftPress to your own shader, or leave the shader alone and write the shape to a proxy mesh.</p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Integration options">
+      <table>
+        <thead><tr><th>Option</th><th>Shader edits</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr><th>HLSL include</th><td>One call per pass</td><td>Shape, normals, contact AO, crease, blanch, stretch and fold direction</td></tr>
+          <tr><th>Shader Graph SubGraph</th><td>One node</td><td>The same values as node outputs</td></tr>
+          <tr><th>GPU Proxy Mesh Writeback</th><td>None</td><td>Shape and normals only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>HLSL: call <code>ApplySoftPressDeformV2</code></h3>
+    <p>Add this to the vertex stage of a hand-written URP shader. Set the include path to where the SoftPress folder sits in your project.</p>
+    <div class="code">
+      <button class="copy" type="button">Copy</button>
+<pre tabindex="0"><code>// In the SubShader tags: "DisableBatching" = "True"
+#pragma target 4.5
+
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+// Imported under Assets? Use "Assets/SoftPress/Runtime/Shaders/Include/SoftPressDeform.hlsl".
+#include "Packages/com.yurudev.softpress/Runtime/Shaders/Include/SoftPressDeform.hlsl"
+
+struct Attributes
+{
+    float4 positionOS : POSITION;
+    float3 normalOS   : NORMAL;
+    uint   vertexID   : SV_VertexID;
+};
+
+struct Varyings
+{
+    float4 positionCS : SV_POSITION;
+    float3 normalWS   : TEXCOORD0;
+    float4 softPress  : TEXCOORD1; // contact AO, crease, blanch, stretch
+    float2 foldAxis   : TEXCOORD2;
+};
+
+Varyings Vert(Attributes input)
+{
+    Varyings output;
+    float3 positionOS = input.positionOS.xyz;
+    float3 normalOS = input.normalOS;
+    float contactAO, crease, blanch, stretch;
+    float2 compressionDirTS;
+
+    ApplySoftPressDeformV2(input.vertexID, positionOS, normalOS,
+        contactAO, crease, blanch, stretch, compressionDirTS);
+
+    output.positionCS = TransformObjectToHClip(positionOS);
+    output.normalWS = TransformObjectToWorldNormal(normalOS);
+    output.softPress = float4(contactAO, crease, blanch, stretch);
+    // The axis has no sign, so encode it before it is interpolated.
+    output.foldAxis = SoftPressEncodeFoldAxis(compressionDirTS, crease);
+    return output;
+}</code></pre>
+    </div>
+    <p>Make the same call in every pass that outputs a position: forward, shadow, depth and depth normals. A pass that skips it draws the undeformed surface, which shows up as shadow or depth errors around the dent.</p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Shader outputs">
+      <table>
+        <thead><tr><th>Output</th><th>Meaning</th><th>At rest</th></tr></thead>
+        <tbody>
+          <tr><th><code>contactAO</code></th><td>Contact shadow. 1 is unoccluded</td><td>1</td></tr>
+          <tr><th><code>crease</code></th><td>How strongly the surface is compressed, 0 to 1</td><td>0</td></tr>
+          <tr><th><code>blanch</code></th><td>How much blood is pressed out of the skin, 0 to 1</td><td>0</td></tr>
+          <tr><th><code>stretch</code></th><td>Area strain. Above 1 is stretched, below 1 is compressed</td><td>1</td></tr>
+          <tr><th><code>compressionDirTS</code></th><td>Axis of strongest compression in tangent space. Folds run across it</td><td>(0, 0)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In the fragment stage, <code>SoftPressDecodeFoldAxis</code> returns the axis and <code>SoftPressDirectionalFolds</code> draws ready-made folds along it. The shorter <code>ApplySoftPressDeform</code> returns only <code>contactAO</code> and <code>crease</code>.</p>
+
+    <h3>Shader Graph: add <code>SG_SoftPressDeform</code></h3>
+    <ol class="plain">
+      <li>Drag <code>SG_SoftPressDeform</code> into your URP graph. It reads vertex ID, position and normal by itself.</li>
+      <li>Connect <b>Position</b> and <b>Normal</b> to the matching blocks in the Vertex context.</li>
+      <li>To use <b>ContactAO</b>, <b>Crease</b>, <b>Blanch</b>, <b>Stretch</b> or <b>CompressionDirTS</b> in the fragment stage, add a Custom Interpolator for each in the Vertex context.</li>
+    </ol>
+    <p>If your graph already moves vertices, use a Custom Function node instead. Set it to File mode, choose <code>SoftPressDeform.hlsl</code>, name it <code>SoftPressDeformV2</code>, and feed it your modified position and normal.</p>
+
+    <h3>GPU Proxy Mesh Writeback</h3>
+    <p>For shaders you cannot edit, choose <b>Keep Current Shader (GPU Proxy Writeback)</b> in the wizard, or turn on <code>WriteToMesh</code> in a <code>SoftPressSettings</code> asset. SoftPress draws a hidden copy of the mesh and updates its vertices on the GPU, without CPU readback.</p>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>Editor tools</h2>
+    <p class="intro">All three windows are under <span class="path">Tools → YuruDev → SoftPress</span>.</p>
+
+    <h3>Setup Wizard</h3>
+    <ul class="plain">
+      <li>Checks URP and compute support, and adds the renderer feature.</li>
+      <li>Creates the profile, topology and material assets under <code>Assets/SoftPressGenerated</code>. Your original materials stay unchanged.</li>
+      <li><b>Cage Resolution</b> sets the detail of the simulation, from 3 to 24. The default of 10 gives about 1,000 cells. Higher values follow small contacts more closely and cost much more GPU time.</li>
+      <li><b>Softness From</b> reads softness per vertex from the mesh, for example from vertex color. Paint rigid parts such as bones or buckles 0.</li>
+      <li>Turns off Static Batching on the object. Scene changes can be undone.</li>
+    </ul>
+
+    <h3>Diagnostics</h3>
+    <p>Checks the project and every deformer in the scene, and says how to fix what it finds. In Play Mode it also shows live cost. The copyable support report lists your Unity, URP and graphics API versions.</p>
+
+    <h3>Static Blendshape &amp; AO Baker</h3>
+    <p>For contacts that never move. It bakes the dent into a new mesh, as a blendshape for skinned meshes or as deformed geometry for static ones. It can also save a linear PNG with contact AO in red, crease in green and depth in blue. The result costs no simulation time at runtime.</p>
+    <p>The baker uses the same contact shapes but not the volumetric solver, so a baked dent can differ from the live one. The source mesh needs Read/Write enabled, and is not changed.</p>
+  </div>
+</section>
+
+<section id="performance">
+  <div class="wrap">
+    <h2>Benchmarks</h2>
+    <p class="intro">Apple M2 Max, Unity 6000.3.30f1, URP, Metal. Your numbers will differ with hardware, resolution and scene.</p>
+
+    <h3>CPU, live Editor Play Mode</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="CPU benchmarks">
+      <table>
+        <thead><tr><th>Scene</th><th class="n">Bodies</th><th class="n">Substeps</th><th class="n">p50</th><th class="n">p95</th></tr></thead>
+        <tbody>
+          <tr><th>Skin press and drag<span class="sub">V2_01_SkinPressDragBlanch</span></th><td class="n dim">1</td><td class="n dim">16</td><td class="n">0.028 ms</td><td class="n">0.045 ms</td></tr>
+          <tr><th>Leather cushion and memory foam<span class="sub">V2_02_LeatherCushionAndFoamDrop</span></th><td class="n dim">2 at once</td><td class="n dim">16 and 10</td><td class="n">0.047 ms</td><td class="n">0.066 ms</td></tr>
+          <tr><th>Jelly squish and pull<span class="sub">V2_03_SiliconeJellySquishAndPull</span></th><td class="n dim">1</td><td class="n dim">10</td><td class="n">0.035 ms</td><td class="n">0.049 ms</td></tr>
+          <tr><th>Multi-body benchmark<span class="sub">V2_04_Benchmark_MultiBody</span></th><td class="n dim">8 at once</td><td class="n dim">8 (cage res 8)</td><td class="n">0.140 ms</td><td class="n">0.239 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This is the SoftPress CPU time per frame. Steady-state managed allocation is 0 B, checked over 300 continuous frames.</p>
+
+    <h3>GPU, offline Metal harness</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="GPU benchmarks">
+      <table>
+        <thead><tr><th>Stage</th><th>Workload</th><th class="n">GPU time per body</th></tr></thead>
+        <tbody>
+          <tr><th>XPBD solver</th><td>About 1,350 cage nodes and 4,900 tetrahedra, 8 color batches</td><td class="n">0.67–0.91 ms</td></tr>
+          <tr><th>Surface</th><td>Same hero body</td><td class="n">0.04 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The GPU numbers come from a separate compute harness, not from the live scenes above.</p>
+    <p class="note"><b>Not benchmarked yet:</b> DX12, Vulkan, consoles, mobile and XR. The GPU path targets standard Shader Model 4.5+ compute, but only macOS with Metal has been measured on hardware. Run <code>V2_04_Benchmark_MultiBody</code> on your target device before you commit to a budget.</p>
+
+    <h3>Automated tests</h3>
+    <p>Version 1.0.0 passes 66 of 66 tests (49 EditMode, 17 PlayMode). They cover volume conservation, friction drag, pinch and release, blanching and recovery, foam memory, skinned coupling, Regional ROI bone-core pinning and zero-seam feathering, unchanged source meshes, 0 B GC, and extreme stress without NaN.</p>
+
+    <h3>Lowering the cost</h3>
+    <ul class="plain">
+      <li>Lower <b>Cage Resolution</b> first. Cost grows quickly with it.</li>
+      <li>Lower <code>Substeps</code>. The material gets softer and less accurate, so check fast contacts.</li>
+      <li>Bake contacts that never move with the static baker.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="api">
+  <div class="wrap">
+    <h2>Component and API reference</h2>
+    <p class="intro">Everything here is in the <code>YuruDev.SoftPress</code> namespace. With your own <code>.asmdef</code>, reference <code>YuruDev.SoftPress.Runtime</code>.</p>
+
+    <div class="code">
+      <button class="copy" type="button">Copy</button>
+<pre tabindex="0"><code>using UnityEngine;
+using YuruDev.SoftPress;
+
+public sealed class SoftPressExample : MonoBehaviour
+{
+    [SerializeField] private SoftPressDeformer deformer; // Set up with the wizard
+    [SerializeField] private Transform fingertip;
+
+    private SoftPressProfile jelly;
+    private SoftPressGrabber grabber;
+
+    private void Start()
+    {
+        // Press with a 12 mm sphere that follows the fingertip.
+        var contactor = fingertip.gameObject.AddComponent&lt;SoftPressContactor&gt;();
+        contactor.Shape = SoftPressContactShape.Sphere;
+        contactor.Radius = 0.012f;
+        contactor.Friction = 0.9f;
+
+        // A new instance leaves the shared profile asset unchanged.
+        jelly = SoftPressProfile.CreatePreset(SoftPressPresetType.SiliconeJelly);
+        deformer.Profile = jelly;
+
+        grabber = new GameObject("Pinch").AddComponent&lt;SoftPressGrabber&gt;();
+        grabber.Radius = 0.05f;
+    }
+
+    // World-space points, for example from a raycast or a tracked hand.
+    public void Pinch(Vector3 point) =&gt; grabber.BeginGrab(point);
+    public void Pull(Vector3 point) =&gt; grabber.MoveGrab(point);
+    public void Release() =&gt; grabber.ReleaseGrab();
+
+    // Return to rest at once.
+    public void ResetSurface() =&gt; deformer.ResetSimulationState();
+
+    private void OnDestroy() =&gt; Destroy(jelly);
+}</code></pre>
+    </div>
+
+    <h3><code>SoftPressDeformer</code></h3>
+    <p>Makes the SkinnedMeshRenderer or MeshRenderer on the same object soft.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="SoftPressDeformer members">
+      <table>
+        <thead><tr><th>Member</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>Topology</code>, <code>Profile</code>, <code>Settings</code></td><td>Baked cage, material and optional runtime limits</td></tr>
+          <tr><td><code>UseRegionBounds</code>, <code>RegionAnchorBone</code></td><td>Restricts cage baking and simulation to a local bone-anchored region on full-body characters</td></tr>
+          <tr><td><code>RegionBoundsCenter</code>, <code>RegionBoundsSize</code>, <code>RegionBoundaryBlendMeters</code></td><td>Local region box and seam-free boundary feather width in meters</td></tr>
+          <tr><td><code>PinInteriorBoneCoreRatio</code></td><td>Pins interior cage nodes near the bone axis rigidly while outer tissue deforms freely</td></tr>
+          <tr><td><code>XpbdCompute</code>, <code>SurfaceCompute</code></td><td>Optional. Empty fields use the shaders of the renderer feature</td></tr>
+          <tr><td><code>Configure(topology, profile, xpbdCompute, surfaceCompute, settings)</code></td><td>Assigns everything in one call</td></tr>
+          <tr><td><code>ResetSimulationState()</code></td><td>Returns to rest at once, including velocity, memory and blanching</td></tr>
+          <tr><td><code>Reinitialize()</code></td><td>Rebuilds the simulation from the current fields</td></tr>
+          <tr><td><code>Status</code></td><td>One sentence: what it does now, or what is missing</td></tr>
+          <tr><td><code>UsesGpu</code>, <code>UsesCpuFallback</code>, <code>WritesToMesh</code></td><td>The active path</td></tr>
+          <tr><td><code>VertexCount</code>, <code>NodeCount</code>, <code>TetCount</code>, <code>GraphicsBufferBytes</code></td><td>Size of the mesh, cage and GPU buffers</td></tr>
+          <tr><td><code>LastContactCount</code>, <code>LastGrabCount</code></td><td>Contacts and grabs in the last step</td></tr>
+          <tr><td><code>ActiveDeformers</code> (static)</td><td>All active deformers</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><code>SoftPressContactor</code></h3>
+    <p>A shape that presses into every deformer in its scene.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="SoftPressContactor members">
+      <table>
+        <thead><tr><th>Member</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>Shape</code>, <code>Center</code>, <code>Radius</code>, <code>HalfLength</code>, <code>HalfExtents</code>, <code>BandThickness</code></td><td>Shape and size</td></tr>
+          <tr><td><code>Strength</code></td><td>Pressure multiplier, 0 to 2</td></tr>
+          <tr><td><code>Friction</code></td><td>Sideways drag, 0 to 1. Multiplied with the profile's <code>ContactFriction</code></td></tr>
+          <tr><td><code>VelocityImpulseGain</code></td><td>How far a fast contactor throws the surface ahead of itself. Not used by BandRing</td></tr>
+          <tr><td><code>Priority</code></td><td>Who wins when the contact budget is full</td></tr>
+          <tr><td><code>SetCurvePoints(localPoints)</code></td><td>Replaces the CurveStrap control points, in local space</td></tr>
+          <tr><td><code>SampleCurveWorld(outWorldPoints)</code></td><td>Fills your list with points along the strap, for example to build its visual mesh</td></tr>
+          <tr><td><code>CurrentWorldVelocity</code></td><td>Lightly smoothed velocity of the shape</td></tr>
+          <tr><td><code>ActiveContactors</code> (static)</td><td>All enabled contactors</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><code>SoftPressGrabber</code></h3>
+    <p>Pinches the material around a point and pulls it along with its transform. Up to 8 grabs per deformer work at once.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="SoftPressGrabber members">
+      <table>
+        <thead><tr><th>Member</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>Radius</code></td><td>Reach of the pinch in meters</td></tr>
+          <tr><td><code>Strength</code></td><td>How firmly the material follows, 0 to 4. 1 holds the center tightly</td></tr>
+          <tr><td><code>BeginGrab(worldOrigin)</code></td><td>Takes hold of the material around a world-space point</td></tr>
+          <tr><td><code>MoveGrab(worldTarget)</code></td><td>Pulls it toward a point. Moving the transform does the same</td></tr>
+          <tr><td><code>ReleaseGrab()</code></td><td>Lets go, and the material swings back</td></tr>
+          <tr><td><code>IsGrabbing</code>, <code>GrabOriginWorld</code>, <code>CurrentPullVectorWorld</code></td><td>Current state of the pull</td></tr>
+          <tr><td><code>ActiveGrabbers</code> (static)</td><td>All enabled grabbers</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><code>SoftPressProfile</code></h3>
+    <p>ScriptableObject with the material. Create one from <b>Assets → Create → YuruDev → SoftPress → Profile</b>.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="SoftPressProfile members">
+      <table>
+        <thead><tr><th>Member</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>YoungsModulus</code></td><td>Elastic stiffness in pascal</td></tr>
+          <tr><td><code>PoissonRatio</code></td><td>Volume conservation. Near 0.5 the material bulges sideways, near 0 it compacts like foam</td></tr>
+          <tr><td><code>Substeps</code></td><td>Solver steps per frame, 1 to 32. More steps are stiffer, more accurate and slower</td></tr>
+          <tr><td><code>ResponseMode</code></td><td><code>CriticallyDamped</code>, <code>UnderdampedJiggle</code> or <code>Viscoelastic</code></td></tr>
+          <tr><td><code>ViscousDamping</code>, <code>TetherStiffness</code></td><td>How fast motion dies out, and the pull back to the rest or animated pose</td></tr>
+          <tr><td><code>MaxDisplacement</code></td><td>Farthest any part may move from its rest pose, in meters</td></tr>
+          <tr><td><code>ContactFriction</code></td><td>Sideways drag, multiplied with each contactor's <code>Friction</code></td></tr>
+          <tr><td><code>UseGravity</code>, <code>EnableFloorPlane</code>, <code>FloorY</code></td><td>Optional gravity, and a floor that squashed material stays above</td></tr>
+          <tr><td><code>ViscoelasticMix</code>, <code>CreepRate</code>, <code>MemoryRecoverySeconds</code></td><td>How much of an imprint is kept, how fast it forms and how slowly it fades</td></tr>
+          <tr><td><code>BlanchStrength</code>, <code>BlanchAttackRate</code>, <code>BlanchRecoverySeconds</code></td><td>How pale pressed skin gets, how fast, and how long it takes to recover</td></tr>
+          <tr><td><code>AmbientOcclusionStrength</code>, <code>CreaseGain</code>, <code>SurfaceRelaxation</code></td><td>Contact AO, folds and surface smoothing</td></tr>
+          <tr><td><code>ApplyPreset(preset)</code></td><td>Overwrites every value in this profile</td></tr>
+          <tr><td><code>CreatePreset(preset)</code> (static)</td><td>Returns a new profile instance</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><code>SoftPressSettings</code></h3>
+    <p>Optional ScriptableObject that several deformers can share.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="SoftPressSettings members">
+      <table>
+        <thead><tr><th>Member</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>ContactBudget</code></td><td>Contacts per deformer. Default 32, maximum 64</td></tr>
+          <tr><td><code>WriteToMesh</code></td><td>Shows the deformation with any shader through a proxy mesh</td></tr>
+          <tr><td><code>ForceCpuFallback</code></td><td>Uses the Burst path even where compute shaders are available</td></tr>
+          <tr><td><code>MaxDeltaTime</code>, <code>FixedTimeStep</code></td><td>Longest step per frame, or a fixed step for captures and tests</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Troubleshooting and FAQ</h2>
+    <p class="intro">Start with the Diagnostics window. It detects most of the problems below.</p>
+
+    <details open>
+      <summary>Nothing deforms</summary>
+      <div><ul class="plain">
+        <li>Press Play. Deformation does not run in Edit Mode.</li>
+        <li>Confirm that the renderer feature is on the active URP renderer, and that Compatibility Mode is off.</li>
+        <li>Confirm that the contactor is in the same scene as the deformer and touches the surface.</li>
+        <li>Use a SoftPress shader, add the include or SubGraph to yours, or turn on <code>WriteToMesh</code>.</li>
+        <li>Read the deformer's <code>Status</code>. It names the problem.</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>The dent looks coarse or too wide</summary>
+      <div><p>A contact much smaller than a cage cell is smoothed out. Raise <b>Cage Resolution</b> in the wizard and set the object up again. The render mesh also needs several vertices across each contact.</p></div>
+    </details>
+    <details>
+      <summary>The material is too soft, or fast contacts look unstable</summary>
+      <div><p>Raise <code>Substeps</code> first, then <code>YoungsModulus</code>. The skin and leather demos use 16 substeps for their fast contacts.</p></div>
+    </details>
+    <details>
+      <summary>It does not bulge enough</summary>
+      <div><p>Raise <code>PoissonRatio</code> toward 0.49. Foam uses a low value on purpose, because it compacts instead of bulging.</p></div>
+    </details>
+    <details>
+      <summary>Wrinkles run in the wrong direction</summary>
+      <div><p>The mesh probably has no tangents. Set <b>Tangents</b> to <b>Calculate</b> in the import settings, then run the wizard again.</p></div>
+    </details>
+    <details>
+      <summary>Does it work in Deferred?</summary>
+      <div><p>Yes. The SoftPress shaders use URP's forward-only passes, which URP also draws on Deferred and Deferred+ renderers.</p></div>
+    </details>
+    <details>
+      <summary>A skinned mesh with blend shapes allocates memory every frame</summary>
+      <div><p>Turn off <b>Skinned Motion Vectors</b> and turn on <b>Update When Offscreen</b> on the SkinnedMeshRenderer. The wizard can do both. The mesh is then also skinned while off screen. Blend shapes that are being animated still allocate.</p></div>
+    </details>
+    <details>
+      <summary>TAA or motion blur smears the soft parts</summary>
+      <div><p>The SoftPress shaders do not write motion vectors for the soft motion, so these effects cannot follow it. Use another anti-aliasing mode, or lower the effect, where it shows.</p></div>
+    </details>
+    <details>
+      <summary>Status mentions static batching</summary>
+      <div><p>Static batching merges meshes and renumbers their vertices, so SoftPress cannot match its results to them. Turn off <b>Batching Static</b> on the deformed object. The wizard does this for you.</p></div>
+    </details>
+    <details>
+      <summary>Status asks me to rebake the topology</summary>
+      <div><p>The source mesh changed after the cage was baked. Select the object and run the Setup Wizard again.</p></div>
+    </details>
+    <details>
+      <summary>Does it change my meshes, colliders or physics?</summary>
+      <div><p>No. Source meshes are only read. The deformation is visual, so it does not update colliders, push rigidbodies back or make soft bodies collide with each other.</p></div>
+    </details>
+    <details>
+      <summary>Which platforms are supported?</summary>
+      <div><p>SoftPress was tested on macOS with Metal. The GPU path targets standard Shader Model 4.5+ compute, but DX12, Vulkan, consoles, mobile and XR have not been benchmarked on hardware yet. A slower Burst CPU fallback runs where compute shaders are missing. It needs Read/Write enabled on static meshes.</p>
+      <p>The Built-in Render Pipeline, HDRP and the URP 2D Renderer are not supported.</p></div>
+    </details>
+
+    <h3 id="support">Get support</h3>
+    <p>Email <a href="mailto:yurudev.unity@gmail.com">yurudev.unity@gmail.com</a>. Paste the support report from the Diagnostics window, and describe what you expected and what happened.</p>
+    <p class="fine">Promotional media notice: Select showcase videos and screenshots demonstrate SoftPress on a character made with MetaHuman (Epic Games). That character and its textures are not included in the SoftPress package.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 YuruDev</span>
+    <span><a href="mailto:yurudev.unity@gmail.com">Support</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+for (const button of document.querySelectorAll('.copy')) {
+  button.addEventListener('click', async () => {
+    const code = button.parentElement.querySelector('code');
+    let label = 'Copied';
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+    } catch {
+      // Clipboard access can be blocked, for example on file:// pages.
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      label = 'Selected';
+    }
+    button.textContent = label;
+    setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+  });
+}
+</script>
+</body>
+</html>
